@@ -42,12 +42,12 @@
         </svg>
       </span>
       <div class="nav-links" id="nav-links">
-        <span class="nav-link" onclick="showPage('about')">About</span>
-        <span class="nav-link" onclick="showPage('ceremony')">Ceremony</span>
-        <span class="nav-link" onclick="showPage('reception')">Reception</span>
-        <span class="nav-link" onclick="showPage('registry')">Registry</span>
+        <span class="nav-link" onclick="showPage('about')" hidden>About</span>
+        <span class="nav-link" onclick="showPage('ceremony')" hidden>Ceremony</span>
+        <span class="nav-link" onclick="showPage('reception')" hidden>Reception</span>
+        <span class="nav-link" onclick="showPage('registry')" hidden>Registry</span>
         <span class="nav-link" onclick="showPage('rsvp')">RSVP</span>
-        <span class="nav-link" onclick="showPage('hotels')">Hotels</span>
+        <span class="nav-link" onclick="showPage('hotels')" hidden>Hotels</span>
       </div>
     </div>
   </nav>
@@ -60,7 +60,7 @@
         <img class="sprig hero-sprig hero-sprig--br" src="images/eucalyptus-b.svg" alt="" aria-hidden="true" />
         <img class="hero-frame-lines" src="images/geo-frame.svg" alt="" aria-hidden="true" />
         <div class="hero-inner">
-          <div class="hero-mono">We're getting married</div>
+          <div class="hero-mono">We're getting married!</div>
           <h1><span class="hero-name">Elliot</span> <span class="hero-amp">&amp;</span> <span class="hero-name">Cassie</span></h1>
           <div class="hero-date">Sunday, March 7, 2027 at 5PM</div>
           <div class="countdown" id="countdown"></div>
@@ -70,21 +70,23 @@
     <div class="page-wrap page-wrap--home">
       <p class="page-label">Welcome</p>
       <p class="home-headline">
-        We're so glad you're here. Use the navigation above to explore all the details for our wedding day in Palm Springs.
+        We're so glad you're here, and we can't wait to celebrate with you in Palm Springs.
       </p>
       <p class="home-sub">
         Please RSVP by <strong>February 1, 2027</strong> — we'd love to save your seat.
       </p>
+      <p class="home-sub home-soon">
+        More info about the ceremony, reception, hotels, and registry is coming soon. Check back here for updates!
+      </p>
       <div class="home-actions">
-        <button class="submit-btn" onclick="showPage('ceremony')">View ceremony details</button>
-        <button class="btn-outline" onclick="showPage('rsvp')">RSVP now</button>
+        <button class="submit-btn" onclick="showPage('rsvp')">RSVP now</button>
       </div>
     </div>
     <footer><div class="names">Elliot &amp; Cassie</div><p>March 7, 2027 &nbsp;·&nbsp; Palm Springs, CA</p></footer>
   </div>
 
   <!-- ── About ── -->
-  <div class="page" id="page-about">
+  <div class="page" id="page-about" hidden>
     <div class="page-wrap">
       <div class="page-label">Our story</div>
       <h1 class="page-title">About us</h1>
@@ -106,7 +108,7 @@
   </div>
 
   <!-- ── Ceremony ── -->
-  <div class="page" id="page-ceremony">
+  <div class="page" id="page-ceremony" hidden>
     <div class="page-wrap">
       <div class="page-label">The ceremony</div>
       <h1 class="page-title">Date, time &amp; location</h1>
@@ -144,7 +146,7 @@
   </div>
 
   <!-- ── Reception ── -->
-  <div class="page" id="page-reception">
+  <div class="page" id="page-reception" hidden>
     <div class="page-wrap">
       <div class="page-label">Drinks, dinner &amp; dancing</div>
       <h1 class="page-title">Reception</h1>
@@ -260,7 +262,7 @@
   </div>
 
   <!-- ── Registry ── -->
-  <div class="page" id="page-registry">
+  <div class="page" id="page-registry" hidden>
     <div class="page-wrap">
       <div class="page-label">Gifts</div>
       <h1 class="page-title">Registry</h1>
@@ -328,7 +330,7 @@
   </div>
 
   <!-- ── Hotels ── -->
-  <div class="page" id="page-hotels">
+  <div class="page" id="page-hotels" hidden>
     <div class="page-wrap">
       <div class="page-label">Where to stay</div>
       <h1 class="page-title">Nearby hotels &amp; stays</h1>

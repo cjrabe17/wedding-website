@@ -39,6 +39,9 @@ document.addEventListener("DOMContentLoaded", function() {
 
 // ── Page navigation ──────────────────────────────────────────────────────────
 function showPage(id) {
+  // Pages marked `hidden` in index.html aren't live yet; send visitors home instead.
+  var target = document.getElementById("page-" + id);
+  if (!target || target.hidden) id = "home";
   document.querySelectorAll(".page").forEach(function(p) { p.classList.remove("active"); });
   document.getElementById("page-" + id).classList.add("active");
   document.querySelectorAll(".nav-link").forEach(function(l) {
