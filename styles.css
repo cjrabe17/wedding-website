@@ -50,7 +50,7 @@ nav{background:var(--forest);padding:0 1.5rem;position:sticky;top:0;z-index:100;
 nav.open .nav-toggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 nav.open .nav-toggle span:nth-child(2){opacity:0}
 nav.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-@media(max-width:720px){
+@media(max-width:900px){
   nav{padding:0 .75rem}
   .nav-inner{display:grid;grid-template-columns:40px 1fr 40px}
   .nav-toggle{display:flex}
@@ -103,6 +103,8 @@ nav.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 .page-title{font-family:var(--ff-serif);font-size:clamp(2rem,5vw,3rem);font-weight:300;color:var(--forest);margin-bottom:.6rem;line-height:1.1}
 .page-rule{width:56px;height:1px;background:var(--gold);margin-bottom:1.5rem}
 .page-body{color:var(--text-muted);font-size:15px;line-height:1.8;max-width:620px;margin-bottom:2rem}
+.page-section{margin-top:3.5rem}
+.page-title--sub{font-size:clamp(1.7rem,4vw,2.4rem)}
 
 /* ── About ── */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
