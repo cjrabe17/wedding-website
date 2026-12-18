@@ -170,6 +170,8 @@ nav.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 .party-box{display:none;margin-top:1.75rem}
 .party-greeting{font-family:var(--ff-serif);font-size:1.5rem;color:var(--forest);margin-bottom:.35rem}
 .party-sub{font-size:14px;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.6}
+.party-notice{margin-bottom:1.5rem}
+.party-notice strong{display:inline-block;margin-bottom:.25rem}
 .guest-rows{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.75rem}
 .guest-row{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:var(--cream);border:1px solid var(--warm);border-radius:10px;gap:1rem;flex-wrap:wrap}
 .guest-name{font-size:15px;color:var(--forest);font-weight:400;flex:1}

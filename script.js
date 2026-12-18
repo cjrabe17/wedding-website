@@ -7,6 +7,18 @@ var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzHms6_gv0LdcSwAqJw
 var PLUS_ONE = "+1";
 function isPlusOne(g) { return g === PLUS_ONE; }
 
+// Families with kids. When a party includes someone with one of these last
+// names, the RSVP step explains that dancing is adults-only and that their
+// plus one can take the kids. Give each family a "Plus one" row in the sheet.
+var KIDS_FAMILIES = ["Myers", "Yencha", "Schulz"];
+function isKidsFamily(party) {
+  return party.some(function(g) {
+    if (isPlusOne(g)) return false;
+    var last = g.trim().split(/\s+/).pop().toLowerCase();
+    return KIDS_FAMILIES.some(function(f) { return f.toLowerCase() === last; });
+  });
+}
+
 // ── Password gate ────────────────────────────────────────────────────────────
 // Once the right password is entered, it's remembered in this browser
 // (localStorage) so refreshing or coming back later skips the gate.
@@ -169,12 +181,15 @@ function buildPartyStep(party, matchedGuest) {
   var first = matchedGuest.split(" ")[0];
   var named = party.filter(function(g) { return !isPlusOne(g); });
   var plusCount = party.length - named.length;
+  var kids = isKidsFamily(party);
   document.getElementById("party-greeting").textContent = "Hi, " + first + "!";
   document.getElementById("party-sub").textContent = (named.length === 1
     ? "Please confirm whether you'll be able to join us."
     : "We found your party of " + named.length + ". Please confirm attendance for each person.") +
-    (plusCount === 1 ? " You're welcome to bring a guest, too." :
+    (kids ? "" : // the kids notice below covers the plus one
+     plusCount === 1 ? " You're welcome to bring a guest, too." :
      plusCount > 1 ? " You're welcome to bring " + plusCount + " guests, too." : "");
+  document.getElementById("party-notice").hidden = !kids;
 
   var rows = document.getElementById("guest-rows");
   rows.innerHTML = "";
