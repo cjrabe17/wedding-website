@@ -22,22 +22,56 @@ function isKidsFamily(party) {
 // ── Password gate ────────────────────────────────────────────────────────────
 // Once the right password is entered, it's remembered in this browser
 // (localStorage) so refreshing or coming back later skips the gate.
+// The guest password opens the site as guests see it. The admin password also
+// shows the pages marked data-coming-soon in index.html. To log in as admin on a
+// browser that already entered the guest password, visit idointhedesert.com/?admin
+// Only a SHA-256 hash of the admin password is kept here. Note that this is a
+// convenience, not security: the hidden pages are still in the page source.
 var UNLOCK_KEY = "ec-unlocked";
+var GUEST_PASSWORD = "palmsprings";
+var ADMIN_HASH = "50a575116a0cfc270c695fe93bd4ab4478f900bbb5bba66da0e18f98d24626be";
+
+function sha256Hex(text) {
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf) {
+    return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
+  });
+}
 
 function checkPw() {
   var val = document.getElementById("pw-input").value.trim();
-  if (val === "palmsprings") {
-    try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (e) {}
-    document.documentElement.classList.add("unlocked");
-    showPage("home");
-    initCountdown();
-  } else {
-    document.getElementById("pw-err").style.display = "block";
-    document.getElementById("pw-input").style.borderColor = "#b94040";
-  }
+  if (val === GUEST_PASSWORD) return unlock("1");
+  if (!ADMIN_HASH || !window.crypto || !crypto.subtle) return pwError();
+  sha256Hex(val).then(function(hash) {
+    if (hash === ADMIN_HASH) unlock("admin"); else pwError();
+  }, pwError);
+}
+
+function pwError() {
+  document.getElementById("pw-err").style.display = "block";
+  document.getElementById("pw-input").style.borderColor = "#b94040";
+}
+
+function unlock(level) {
+  try { localStorage.setItem(UNLOCK_KEY, level); } catch (e) {}
+  if (/[?&]admin\b/.test(location.search)) history.replaceState(null, "", location.pathname);
+  document.documentElement.classList.add("unlocked");
+  document.documentElement.classList.toggle("admin", level === "admin");
+  if (level === "admin") showHiddenPages();
+  showPage("home");
+  initCountdown();
+}
+
+function showHiddenPages() {
+  document.querySelectorAll("[data-coming-soon]").forEach(function(el) { el.hidden = false; });
+}
+
+function exitAdmin() {
+  try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (e) {}
+  location.reload();
 }
 
 document.addEventListener("DOMContentLoaded", function() {
+  if (document.documentElement.classList.contains("admin")) showHiddenPages();
   if (document.documentElement.classList.contains("unlocked")) initCountdown();
   document.getElementById("pw-input").addEventListener("keydown", function(e) {
     if (e.key === "Enter") checkPw();

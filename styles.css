@@ -208,6 +208,9 @@ nav.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 .home-sub{font-size:14px;color:var(--text-muted);max-width:480px;margin:0 auto}
 .home-soon{margin-top:1rem;font-style:italic}
 [hidden]{display:none !important}
+.admin-bar{display:none}
+.admin .admin-bar{display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;padding:6px 1rem;background:var(--sage-light);color:var(--sage-dark);font-size:12px;letter-spacing:.04em}
+.admin-bar button{background:none;border:none;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .home-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
 .btn-outline{padding:13px 32px;background:transparent;color:var(--forest);border:1px solid #d5dcd7;border-radius:8px;font-family:var(--ff-sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,background .2s}
 .btn-outline:hover{border-color:var(--forest);background:var(--forest-pale)}

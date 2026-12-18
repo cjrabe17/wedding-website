@@ -6,8 +6,15 @@
   <title>Elliot & Cassie — March 7, 2027</title>
   <link rel="stylesheet" href="styles.css" />
   <script>
-    // Skip the password gate if this browser already entered it (see script.js)
-    try { if (localStorage.getItem("ec-unlocked") === "1") document.documentElement.classList.add("unlocked"); } catch (e) {}
+    // Skip the password gate if this browser already entered it (see script.js).
+    // Visiting with ?admin always shows the gate, so a guest browser can switch to admin.
+    try {
+      var ecUnlock = localStorage.getItem("ec-unlocked");
+      if (!/[?&]admin\b/.test(location.search)) {
+        if (ecUnlock === "1" || ecUnlock === "admin") document.documentElement.classList.add("unlocked");
+        if (ecUnlock === "admin") document.documentElement.classList.add("admin");
+      }
+    } catch (e) {}
   </script>
 </head>
 <body>
@@ -29,6 +36,11 @@
 <!-- ── Site ────────────────────────────────────────────────────────────────── -->
 <div id="site">
 
+  <div class="admin-bar">
+    <span>Admin view: showing hidden pages</span>
+    <button type="button" onclick="exitAdmin()">Switch to guest view</button>
+  </div>
+
   <nav>
     <div class="nav-inner">
       <button class="nav-toggle" type="button" onclick="toggleNav()" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
@@ -42,12 +54,12 @@
         </svg>
       </span>
       <div class="nav-links" id="nav-links">
-        <span class="nav-link" onclick="showPage('about')" hidden>About</span>
-        <span class="nav-link" onclick="showPage('ceremony')" hidden>Ceremony</span>
-        <span class="nav-link" onclick="showPage('reception')" hidden>Reception</span>
-        <span class="nav-link" onclick="showPage('registry')" hidden>Registry</span>
+        <span class="nav-link" onclick="showPage('about')" hidden data-coming-soon>About</span>
+        <span class="nav-link" onclick="showPage('ceremony')" hidden data-coming-soon>Ceremony</span>
+        <span class="nav-link" onclick="showPage('reception')" hidden data-coming-soon>Reception</span>
+        <span class="nav-link" onclick="showPage('registry')" hidden data-coming-soon>Registry</span>
         <span class="nav-link" onclick="showPage('rsvp')">RSVP</span>
-        <span class="nav-link" onclick="showPage('hotels')" hidden>Hotels</span>
+        <span class="nav-link" onclick="showPage('hotels')" hidden data-coming-soon>Hotels</span>
       </div>
     </div>
   </nav>
@@ -86,7 +98,7 @@
   </div>
 
   <!-- ── About ── -->
-  <div class="page" id="page-about" hidden>
+  <div class="page" id="page-about" hidden data-coming-soon>
     <div class="page-wrap">
       <div class="page-label">Our story</div>
       <h1 class="page-title">About us</h1>
@@ -108,7 +120,7 @@
   </div>
 
   <!-- ── Ceremony ── -->
-  <div class="page" id="page-ceremony" hidden>
+  <div class="page" id="page-ceremony" hidden data-coming-soon>
     <div class="page-wrap">
       <div class="page-label">The ceremony</div>
       <h1 class="page-title">Date, time &amp; location</h1>
@@ -146,7 +158,7 @@
   </div>
 
   <!-- ── Reception ── -->
-  <div class="page" id="page-reception" hidden>
+  <div class="page" id="page-reception" hidden data-coming-soon>
     <div class="page-wrap">
       <div class="page-label">Drinks, dinner &amp; dancing</div>
       <h1 class="page-title">Reception</h1>
@@ -262,7 +274,7 @@
   </div>
 
   <!-- ── Registry ── -->
-  <div class="page" id="page-registry" hidden>
+  <div class="page" id="page-registry" hidden data-coming-soon>
     <div class="page-wrap">
       <div class="page-label">Gifts</div>
       <h1 class="page-title">Registry</h1>
@@ -336,7 +348,7 @@
   </div>
 
   <!-- ── Hotels ── -->
-  <div class="page" id="page-hotels" hidden>
+  <div class="page" id="page-hotels" hidden data-coming-soon>
     <div class="page-wrap">
       <div class="page-label">Where to stay</div>
       <h1 class="page-title">Nearby hotels &amp; stays</h1>
