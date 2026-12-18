@@ -107,12 +107,6 @@ nav.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 .page-title--sub{font-size:clamp(1.7rem,4vw,2.4rem)}
 
 /* ── About ── */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
-@media(max-width:540px){.about-grid{grid-template-columns:1fr}}
-.about-card{background:var(--white);border:1px solid var(--warm);border-radius:12px;padding:2rem 1.75rem;border-top:2px solid var(--gold-light)}
-.about-card h3{font-family:var(--ff-serif);font-size:1.6rem;font-weight:300;color:var(--forest);margin-bottom:.6rem}
-.about-card p{font-size:14px;color:var(--text-muted);line-height:1.8}
-.story-block{background:var(--sage-light);border-left:2px solid var(--gold);border-radius:0 12px 12px 0;padding:2rem;font-family:var(--ff-serif);font-size:1.1rem;font-style:italic;color:var(--forest);line-height:1.85}
 
 /* ── Info cards ── */
 .info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.25rem;margin-bottom:1.5rem}
@@ -196,7 +190,7 @@ nav.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 .rsvp-success p{color:var(--text-muted);font-size:15px;line-height:1.7}
 
 /* ── Hotels ── */
-.hotels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-bottom:1.5rem}
+.hotels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;margin-bottom:1.5rem}
 .hotel-card{background:var(--white);border:1px solid var(--warm);border-radius:12px;padding:1.75rem 1.5rem}
 .hotel-type{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--sage-dark);font-weight:500;margin-bottom:.4rem}
 .hotel-card h4{font-family:var(--ff-serif);font-size:1.15rem;color:var(--forest);margin-bottom:.4rem}
