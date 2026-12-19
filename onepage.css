@@ -187,3 +187,7 @@ html:not(.unlocked) .sky{display:none}
   .scroll-cue::after{animation:none}
   .story-grid img{transition:none}
 }
+
+/* Hotels where we have a room block */
+.hotel-card--block{border-color:var(--gold-line);box-shadow:0 10px 30px rgba(166,130,70,.10)}
+.hotel-badge{display:inline-block;margin-bottom:.8rem;padding:.3rem .7rem;border-radius:999px;background:rgba(201,169,110,.16);color:var(--gold-dark);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
