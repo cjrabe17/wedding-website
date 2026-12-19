@@ -219,7 +219,7 @@ function buildPartyStep(party, matchedGuest) {
   document.getElementById("party-greeting").textContent = "Hi, " + first + "!";
   document.getElementById("party-sub").textContent = (named.length === 1
     ? "Please confirm whether you'll be able to join us."
-    : "We found your party of " + named.length + ". Please confirm attendance for each person.") +
+    : "We found your party of " + named.length + ". Please confirm attendance for each person in your party.") +
     (kids ? "" : // the kids notice below covers the plus one
      plusCount === 1 ? " You're welcome to bring a guest, too." :
      plusCount > 1 ? " You're welcome to bring " + plusCount + " guests, too." : "");
