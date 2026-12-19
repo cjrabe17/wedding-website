@@ -40,7 +40,7 @@
   <nav class="daynav" aria-label="Sections">
     <ol>
       <li><a href="#page-home"><span class="dn-dot"></span><span class="dn-label">Welcome</span></a></li>
-      <li><a href="#sec-travel"><span class="dn-dot"></span><span class="dn-label">Travel</span></a></li>
+      <li><a href="#sec-travel"><span class="dn-dot"></span><span class="dn-label">Getting Here</span></a></li>
       <li><a href="#sec-things"><span class="dn-dot"></span><span class="dn-label">Things to Do</span></a></li>
       <li><a href="#sec-ceremony"><span class="dn-dot"></span><span class="dn-label">Ceremony<small>5:00 PM</small></span></a></li>
       <li><a href="#sec-reception"><span class="dn-dot"></span><span class="dn-label">Reception<small>6:30 PM</small></span></a></li>
@@ -68,7 +68,7 @@
 
       <p class="page-label">Welcome</p>
       <p class="home-headline">
-        We're so glad you're here, and we can't wait to celebrate with you in Palm Springs.
+        We're so to celebrate with you in Palm Springs! Please check back periodically as we update information.
       </p>
       <p class="home-sub">
         Please RSVP by <strong>February 1, 2027</strong> — we'd love to save your seat.
@@ -78,11 +78,11 @@
       </div>
 
       <div class="story">
-        <div class="page-label">Our story</div>
-        <h2 class="page-title page-title--sub">A bi-coastal and trans-atlantic love story</h2>
+        <div class="page-label">A bi-coastal and trans-Atlantic love story</div>
+        <h2 class="page-title page-title--sub">Our story</h2>
         <div class="page-rule"></div>
         <div class="story-grid">
-          <figure class="big"><img src="images/photos/ring.jpg" alt="Cassie showing her ring in Joshua Tree" loading="lazy" /></figure>
+          <figure class="big"><img src="images/photos/ring.jpg" alt="Cassie showing her ring over Elliot's shoulder in Joshua Tree" loading="lazy" /></figure>
           <figure class="tall"><img src="images/photos/shadows.jpg" alt="Our two shadows on the sand in Joshua Tree" loading="lazy" /></figure>
           <figure class="tall"><img src="images/photos/beach.jpg" alt="Elliot and Cassie walking hand in hand on the beach at sunset" loading="lazy" /></figure>
           <figure class="big"><img src="images/photos/kylemore.jpg" alt="Kylemore Abbey reflected in the lake" loading="lazy" /><figcaption><strong>Kylemore Abbey, Ireland</strong>Where we got engaged</figcaption></figure>
@@ -95,7 +95,7 @@
   <section class="band" id="sec-travel" data-time="14">
     <img src="images/photos/windmills-1200.jpg" srcset="images/photos/windmills-1200.jpg 1200w, images/photos/windmills-2400.jpg 2400w" sizes="100vw" alt="Wind turbines below the mountains under storm clouds" loading="lazy" decoding="async" style="object-position:60% 50%" />
     <div class="band-warm"></div><div class="band-shade"></div>
-    <div class="band-caption reveal"><div class="band-kicker">Getting here</div><div class="band-title">Travel</div></div>
+    <div class="band-caption reveal"><div class="band-kicker">Travel</div><div class="band-title">Getting Here</div></div>
   </section>
 
   <section class="panel" id="page-hotels" data-time="14.5">
@@ -105,8 +105,7 @@
       <h1 class="page-title">Nearby hotels &amp; stays</h1>
       <div class="page-rule"></div>
       <p class="page-body">
-        Flannery Exchange is right in the heart of downtown Palm Springs, so you'll have plenty of great options
-        within easy walking distance. We recommend booking early — March is peak season!
+        Palm Springs is famous for its boutique hotels. We recommend booking early — March is peak season!
       </p>
       <div class="hotels-grid">
         <div class="hotel-card hotel-card--block">
@@ -140,32 +139,35 @@
       <p class="page-body">
         We recognize this is a destination wedding to nearly all of our guests, and we are so grateful you're considering travelling to us! Palm Springs has its own airport just minutes from downtown, though that can come at a price. Other larger airports are within driving distance if you find better fares or want to make a road trip of it.
       </p>
-      <div class="hotels-grid">
-        <div class="hotel-card">
-          <div class="hotel-type">Closest · ~10 min to downtown</div>
-          <h4>Palm Springs International (PSP)</h4>
-          <p>By far the easiest option. The airport is about three miles from the venue, with a quick taxi or rideshare into downtown. Many airlines fly in nonstop during the winter and spring season.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+International+Airport" target="_blank">View on Google Maps</a>
+      <!-- Airports as a map: each pin sits at the airport's real location. The selected airport's
+           details show as a popover on wide screens and as a card under the map on phones (onepage.js). -->
+      <div class="airmap" id="airmap">
+        <div class="airmap-canvas">
+          <div class="airmap-stage">
+            <svg class="airmap-svg" aria-hidden="true"></svg>
+            <div class="airmap-pins"></div>
+          </div>
+          <div class="airmap-pop" id="airmap-pop" aria-live="polite"></div>
         </div>
-        <div class="hotel-card">
-          <div class="hotel-type">~1 hr 15 min drive</div>
-          <h4>Ontario International (ONT)</h4>
-          <p>A smaller, easy-to-navigate airport east of Los Angeles. Often a good balance of fares and drive time, with a straightforward route out on I-10.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Ontario+International+Airport" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">~2–3 hr drive</div>
-          <h4>Los Angeles International (LAX)</h4>
-          <p>The most flights and often the lowest fares, but plan for LA traffic. Leaving outside rush hour makes a big difference.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Los+Angeles+International+Airport" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">~2.5 hr drive</div>
-          <h4>San Diego International (SAN)</h4>
-          <p>A good choice if you're coming from the south or want to add a few days on the coast.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=San+Diego+International+Airport" target="_blank">View on Google Maps</a>
-        </div>
+        <p class="airmap-hint">Tap an airport to see how to get to Palm Springs from there.</p>
       </div>
+      <script>
+        // Each airport on the map. Edit the text here to change what its popover says.
+        window.AIRPORTS = [
+          { code: "PSP", lat: 33.8297, lon: -116.5067, name: "Palm Springs International (PSP)", type: "Closest · ~10 min to downtown",
+            body: "By far the easiest option. The airport is about three miles from the venue, with a quick taxi or rideshare into downtown. Many airlines fly in nonstop during the winter and spring season.",
+            maps: "https://maps.google.com/?q=Palm+Springs+International+Airport" },
+          { code: "ONT", lat: 34.056, lon: -117.6012, name: "Ontario International (ONT)", type: "~1 hr 15 min drive",
+            body: "A smaller, easy-to-navigate airport east of Los Angeles. Often a good balance of fares and drive time, with a straightforward route out on I-10.",
+            maps: "https://maps.google.com/?q=Ontario+International+Airport" },
+          { code: "LAX", lat: 33.9416, lon: -118.4085, name: "Los Angeles International (LAX)", type: "~2–3 hr drive",
+            body: "The most flights and often the lowest fares, but plan for LA traffic. Leaving outside rush hour makes a big difference.",
+            maps: "https://maps.google.com/?q=Los+Angeles+International+Airport" },
+          { code: "SAN", lat: 32.7338, lon: -117.1933, name: "San Diego International (SAN)", type: "~2.5 hr drive",
+            body: "A good choice if you're coming from the south or want to add a few days on the coast.",
+            maps: "https://maps.google.com/?q=San+Diego+International+Airport" }
+        ];
+      </script>
       <div class="notice">
         <strong>Getting around:</strong> Downtown Palm Springs is very walkable, and rideshares are easy to find. If you fly into
         one of the larger airports, you'll want a rental car. We recommend booking flights and cars early.
@@ -329,6 +331,13 @@
         <div class="tl-item"><div class="tl-time">7:30 PM – close</div><h4>Dancing</h4><p>Until 10:00 PM. Adults only</p></div>
       </div>
 
+      <!-- The menu folds away on phones and tablets, and starts open on computers (onepage.js) -->
+      <details class="menu-details" id="menu-details">
+        <summary>
+          <span class="menu-summary-text"><span class="menu-summary-title"><span class="when-closed">See the menu</span><span class="when-open">The menu</span></span>
+          <span class="menu-summary-sub">Hors d'oeuvres, entrées, sides &amp; dessert · vegetarian &amp; gluten-free options</span></span>
+          <span class="menu-chevron" aria-hidden="true"></span>
+        </summary>
       <!-- Hors d'oeuvres -->
       <div class="menu-section">
         <div class="menu-cat">Tray passed hors d'oeuvres</div>
@@ -421,6 +430,7 @@
         <span><span class="tag tag-v">V</span> Vegetarian</span>
         <span><span class="tag tag-gf">GF</span> Gluten-free</span>
       </div>
+      </details>
       <p class="menu-note">
         Menu by Lulus Bistro Catering. Served buffet-style with bread and butter.
         Please note any additional dietary needs in your RSVP.
@@ -489,8 +499,9 @@
           </div>
           <div class="guest-rows" id="guest-rows"></div>
           <div class="form-group">
-            <label>Note for the couple <span class="label-optional">(optional)</span></label>
-            <textarea id="r-note" placeholder="A message, song request, or kind word…"></textarea>
+            <label for="r-note">Note for the couple <span class="label-optional">(optional)</span></label>
+            <p class="field-hint" id="r-note-hint">Dinner is a buffet by Lulus Bistro Catering with vegetarian and gluten-free options. Please let us know about any other dietary needs or allergies here.</p>
+            <textarea id="r-note" aria-describedby="r-note-hint" placeholder="Dietary needs, a song request, or a kind word…"></textarea>
           </div>
           <button class="submit-btn" id="rsvp-submit" onclick="submitRsvp()">Send RSVP</button>
           <div class="submit-error" id="submit-error">Please select attending or not attending for each guest.</div>
