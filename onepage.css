@@ -196,7 +196,8 @@ html:not(.unlocked) .sky{display:none}
 .field-hint{font-size:13px;line-height:1.6;color:var(--text-muted);margin:-.15rem 0 .6rem}
 
 /* ── Airports map (see onepage.js) ── */
-.airmap{margin:1.75rem 0 1.5rem}
+/* At most 500px tall; the width follows the map's shape (onepage.js sets --map-ratio), centered */
+.airmap{margin:1.75rem auto 1.5rem;max-width:calc(500px * var(--map-ratio,1.264))}
 .airmap-canvas{position:relative}
 .airmap-stage{position:relative}
 .airmap-svg{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--gold-line)}
@@ -240,7 +241,6 @@ html:not(.unlocked) .sky{display:none}
 .airmap--wide .airmap-pop::before{content:'';position:absolute;left:var(--caret,50%);width:14px;height:14px;background:#fff;border:1px solid var(--gold-line);transform:translateX(-50%) rotate(45deg)}
 .airmap--wide .airmap-pop[data-side="below"]::before{top:-8px;border-bottom:none;border-right:none}
 .airmap--wide .airmap-pop[data-side="above"]::before{bottom:-8px;border-top:none;border-left:none}
-.airmap--wide .airmap-hint{text-align:left}
 @media (prefers-reduced-motion:reduce){ .airmap--wide .airmap-pop{transition:none} }
 
 /* Phones: the map is drawn ~3x smaller, so labels get bigger and the minor ones step aside */

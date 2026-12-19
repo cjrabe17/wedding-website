@@ -184,6 +184,7 @@
 
   var svg = root.querySelector(".airmap-svg");
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  root.style.setProperty("--map-ratio", (W / H).toFixed(4));
   var v = px(VENUE.lat, VENUE.lon);
 
   function label(lat, lon, text, cls) {
