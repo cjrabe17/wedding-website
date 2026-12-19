@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elliot & Cassie — March 7, 2027</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="onepage.css" />
   <script>
     // Skip the password gate if this browser already entered it (see script.js).
     // Visiting with ?admin always shows the gate, so a guest browser can switch to admin.
@@ -21,8 +22,7 @@
 
 <!-- ── Password gate ───────────────────────────────────────────────────────── -->
 <div id="gate">
-  <img class="sprig gate-sprig--tl" src="images/eucalyptus-a.svg" alt="" aria-hidden="true" />
-  <img class="sprig gate-sprig--br" src="images/eucalyptus-b.svg" alt="" aria-hidden="true" />
+  <img class="gate-photo" src="images/photos/gate.jpg" alt="Elliot and Cassie walking hand in hand on the beach at sunset" />
   <h1>Elliot & Cassie</h1>
   <div class="sub">An intimate wedding celebration</div>
   <div class="gate-card">
@@ -34,51 +34,38 @@
 </div>
 
 <!-- ── Site ────────────────────────────────────────────────────────────────── -->
+<div class="sky" aria-hidden="true"></div>
+
 <div id="site">
-
-  <div class="admin-bar">
-    <span>Admin view: showing hidden pages</span>
-    <button type="button" onclick="exitAdmin()">Switch to guest view</button>
-  </div>
-
-  <nav>
-    <div class="nav-inner">
-      <button class="nav-toggle" type="button" onclick="toggleNav()" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
-      </button>
-      <span class="nav-logo" onclick="showPage('home')" role="link" aria-label="Home" title="Home">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.5 12 3l9 7.5" />
-          <path d="M5 9v11h14V9" />
-          <path d="M10 20v-6h4v6" />
-        </svg>
-      </span>
-      <div class="nav-links" id="nav-links">
-        <span class="nav-link" onclick="showPage('ceremony')" hidden data-coming-soon>Our Wedding</span>
-        <span class="nav-link" onclick="showPage('hotels')" hidden data-coming-soon>Travel</span>
-        <span class="nav-link" onclick="showPage('things')" hidden data-coming-soon>Things to Do</span>
-        <span class="nav-link" onclick="showPage('registry')" hidden data-coming-soon>Registry</span>
-        <span class="nav-link" onclick="showPage('rsvp')">RSVP</span>
-      </div>
-    </div>
+  <nav class="daynav" aria-label="Sections">
+    <ol>
+      <li><a href="#page-home"><span class="dn-dot"></span><span class="dn-label">Welcome</span></a></li>
+      <li><a href="#sec-travel"><span class="dn-dot"></span><span class="dn-label">Travel</span></a></li>
+      <li><a href="#sec-things"><span class="dn-dot"></span><span class="dn-label">Things to Do</span></a></li>
+      <li><a href="#sec-ceremony"><span class="dn-dot"></span><span class="dn-label">Ceremony<small>5:00 PM</small></span></a></li>
+      <li><a href="#sec-reception"><span class="dn-dot"></span><span class="dn-label">Reception<small>6:30 PM</small></span></a></li>
+      <li><a href="#sec-dancing"><span class="dn-dot"></span><span class="dn-label">Dancing<small>7:30 PM</small></span></a></li>
+      <li><a href="#page-registry"><span class="dn-dot"></span><span class="dn-label">Registry</span></a></li>
+      <li><a href="#page-rsvp"><span class="dn-dot"></span><span class="dn-label">RSVP</span></a></li>
+    </ol>
   </nav>
 
-  <!-- ── Home ── -->
-  <div class="page active" id="page-home">
-    <div class="hero">
-      <div class="hero-frame">
-        <img class="sprig hero-sprig hero-sprig--tl" src="images/eucalyptus-a.svg" alt="" aria-hidden="true" />
-        <img class="sprig hero-sprig hero-sprig--br" src="images/eucalyptus-b.svg" alt="" aria-hidden="true" />
-        <img class="hero-frame-lines" src="images/geo-frame.svg" alt="" aria-hidden="true" />
-        <div class="hero-inner">
-          <div class="hero-mono">We're getting married!</div>
-          <h1><span class="hero-name">Elliot</span> <span class="hero-amp">&amp;</span> <span class="hero-name">Cassie</span></h1>
-          <div class="hero-date">Sunday, March 7, 2027 at 5PM</div>
-          <div class="countdown" id="countdown"></div>
-        </div>
-      </div>
+  <!-- Top of the page: the two of us in Joshua Tree -->
+  <section class="band band--hero" id="page-home" data-time="12">
+    <img src="images/photos/golden-1200.jpg" srcset="images/photos/golden-1200.jpg 1200w, images/photos/golden-2400.jpg 2400w" sizes="100vw" alt="Elliot and Cassie in Joshua Tree with the sun low behind a rock spire" fetchpriority="high" />
+    <div class="band-shade"></div>
+    <div class="hero-copy">
+      <div class="hero-mono">We're getting married!</div>
+      <h1><span class="hero-name">Elliot</span> <span class="hero-amp">&amp;</span> <span class="hero-name">Cassie</span></h1>
+      <div class="hero-date">Sunday, March 7, 2027 at 5PM</div>
+      <div class="countdown" id="countdown"></div>
     </div>
-    <div class="page-wrap page-wrap--home">
+    <a class="scroll-cue" href="#welcome">Scroll</a>
+  </section>
+
+  <section class="panel panel--welcome" id="welcome" data-time="12.5">
+    <div class="page-wrap reveal">
+
       <p class="page-label">Welcome</p>
       <p class="home-headline">
         We're so glad you're here, and we can't wait to celebrate with you in Palm Springs.
@@ -86,19 +73,196 @@
       <p class="home-sub">
         Please RSVP by <strong>February 1, 2027</strong> — we'd love to save your seat.
       </p>
-      <p class="home-sub home-soon">
-        More info about the ceremony, reception, travel, things to do, and our registry is coming soon. Check back here for updates!
-      </p>
       <div class="home-actions">
         <button class="submit-btn" onclick="showPage('rsvp')">RSVP now</button>
       </div>
-    </div>
-    <footer><div class="names">Elliot &amp; Cassie</div><p>March 7, 2027 &nbsp;·&nbsp; Palm Springs, CA</p></footer>
-  </div>
 
-  <!-- ── Ceremony & reception ── -->
-  <div class="page" id="page-ceremony" hidden data-coming-soon>
-    <div class="page-wrap">
+      <div class="story">
+        <div class="page-label">Our story</div>
+        <h2 class="page-title page-title--sub">A bi-coastal and trans-atlantic love story</h2>
+        <div class="page-rule"></div>
+        <div class="story-grid">
+          <figure class="big"><img src="images/photos/ring.jpg" alt="Cassie showing her ring in Joshua Tree" loading="lazy" /></figure>
+          <figure class="tall"><img src="images/photos/shadows.jpg" alt="Our two shadows on the sand in Joshua Tree" loading="lazy" /></figure>
+          <figure class="tall"><img src="images/photos/beach.jpg" alt="Elliot and Cassie walking hand in hand on the beach at sunset" loading="lazy" /></figure>
+          <figure class="big"><img src="images/photos/kylemore.jpg" alt="Kylemore Abbey reflected in the lake" loading="lazy" /><figcaption><strong>Kylemore Abbey, Ireland</strong>Where we got engaged</figcaption></figure>
+          <figure class="big"><img src="images/photos/laugh.jpg" alt="Elliot and Cassie laughing" loading="lazy" /><figcaption><strong>Joshua Tree</strong>Our engagement photos</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sec-travel" data-time="14">
+    <img src="images/photos/windmills-1200.jpg" srcset="images/photos/windmills-1200.jpg 1200w, images/photos/windmills-2400.jpg 2400w" sizes="100vw" alt="Wind turbines below the mountains under storm clouds" loading="lazy" decoding="async" style="object-position:60% 50%" />
+    <div class="band-warm"></div><div class="band-shade"></div>
+    <div class="band-caption reveal"><div class="band-kicker">Getting here</div><div class="band-title">Travel</div></div>
+  </section>
+
+  <section class="panel" id="page-hotels" data-time="14.5">
+    <div class="page-wrap reveal">
+
+      <div class="page-label">Where to stay</div>
+      <h1 class="page-title">Nearby hotels &amp; stays</h1>
+      <div class="page-rule"></div>
+      <p class="page-body">
+        Flannery Exchange is right in the heart of downtown Palm Springs, so you'll have plenty of great options
+        within easy walking distance. We recommend booking early — March is peak season!
+      </p>
+      <div class="hotels-grid">
+        <div class="hotel-card">
+          <div class="hotel-type">Hotel · ~0.5 mi</div>
+          <div class="hotel-stars">★★★½</div>
+          <h4>Hyatt Palm Springs</h4>
+          <p>Right on Palm Canyon Drive — unbeatable location for walking to shops and restaurants. Great value, especially for solo travelers.</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=Hyatt+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>March is peak season in Palm Springs</strong> — we strongly recommend booking your accommodation
+        as soon as possible to lock in the best rates and availability.
+      </div>
+
+      <div class="page-section">
+      <div class="page-label">Getting here</div>
+      <h2 class="page-title page-title--sub">Airports</h2>
+      <div class="page-rule"></div>
+      <p class="page-body">
+        We recognize this is a destination wedding to nearly all of our guests, and we are so grateful you're considering travelling to us! Palm Springs has its own airport just minutes from downtown, though that can come at a price. Other larger airports are within driving distance if you find better fares or want to make a road trip of it.
+      </p>
+      <div class="hotels-grid">
+        <div class="hotel-card">
+          <div class="hotel-type">Closest · ~10 min to downtown</div>
+          <h4>Palm Springs International (PSP)</h4>
+          <p>By far the easiest option. The airport is about three miles from the venue, with a quick taxi or rideshare into downtown. Many airlines fly in nonstop during the winter and spring season.</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+International+Airport" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-type">~1 hr 15 min drive</div>
+          <h4>Ontario International (ONT)</h4>
+          <p>A smaller, easy-to-navigate airport east of Los Angeles. Often a good balance of fares and drive time, with a straightforward route out on I-10.</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=Ontario+International+Airport" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-type">~2–3 hr drive</div>
+          <h4>Los Angeles International (LAX)</h4>
+          <p>The most flights and often the lowest fares, but plan for LA traffic. Leaving outside rush hour makes a big difference.</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=Los+Angeles+International+Airport" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-type">~2.5 hr drive</div>
+          <h4>San Diego International (SAN)</h4>
+          <p>A good choice if you're coming from the south or want to add a few days on the coast.</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=San+Diego+International+Airport" target="_blank">View on Google Maps</a>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>Getting around:</strong> Downtown Palm Springs is very walkable, and rideshares are easy to find. If you fly into
+        one of the larger airports, you'll want a rental car. We recommend booking flights and cars early.
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sec-things" data-time="15.5">
+    <img src="images/photos/lenticular-1200.jpg" srcset="images/photos/lenticular-1200.jpg 1200w, images/photos/lenticular-2400.jpg 2400w" sizes="100vw" alt="A lenticular cloud over desert hills" loading="lazy" decoding="async" />
+    <div class="band-warm"></div><div class="band-shade"></div>
+    <div class="band-caption reveal"><div class="band-kicker">While you're in town</div><div class="band-title">Explore</div></div>
+  </section>
+
+  <section class="panel" id="page-things" data-time="16">
+    <div class="page-wrap reveal">
+
+      <div class="page-label">Explore Palm Springs</div>
+      <h1 class="page-title">Things to do</h1>
+      <div class="page-rule"></div>
+      <p class="page-body">
+        Here are a few of our favorite ways to spend time in and around Palm Springs.
+      </p>
+      <div class="hotels-grid">
+        <div class="hotel-card">
+          <div class="hotel-type">Outdoors</div>
+          <h4>Palm Springs Aerial Tramway</h4>
+          <p>A rotating tram car climbs nearly 6,000 feet up Mount San Jacinto to 8,516 feet, with sweeping desert views and hiking trails at the top. It's usually ~30°F cooler up there, so bring a jacket!</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+Aerial+Tramway" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-type">Casino · Downtown</div>
+          <h4>Agua Caliente Casino Palm Springs</h4>
+          <p>Slots, table games, and spots to eat and drink, right in downtown Palm Springs. Fun for a night out before or after the wedding.</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=Agua+Caliente+Casino+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-type">Day trip · ~1 hr</div>
+          <h4>Joshua Tree National Park</h4>
+          <p>Otherworldly rock formations, its namesake trees, and some of the best stargazing in SoCal. Fun fact: this is where our engagement pictures were taken!</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=Joshua+Tree+National+Park" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-type">Art &amp; design</div>
+          <h4>Palm Springs Art Museum</h4>
+          <p>Contemporary art, architecture, and design exhibits right downtown.</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+Art+Museum" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-type">Museum</div>
+          <h4>Palm Springs Air Museum</h4>
+          <p>A hangar full of World War II–era and later aircraft, some still flying, right next to the airport. Great for kids and aviation fans.</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+Air+Museum" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-type">Shopping &amp; dining · ~30 min</div>
+          <h4>El Paseo</h4>
+          <p>Palm Desert's palm-lined boulevard of boutiques, galleries, and restaurants. Perfect for an afternoon of browsing and a long lunch.</p>
+          <a class="hotel-link" href="https://maps.google.com/?q=El+Paseo+Palm+Desert" target="_blank">View on Google Maps</a>
+        </div>
+      </div>
+
+      <div class="page-section">
+        <div class="page-label">Make it a vacation</div>
+        <h2 class="page-title page-title--sub">SoCal</h2>
+        <div class="page-rule"></div>
+        <p class="page-body">
+          Palm Springs is an easy drive from some of SoCal's best-known spots if you'd like to add a few days to your trip.
+        </p>
+        <div class="hotels-grid">
+          <div class="hotel-card">
+            <div class="hotel-type">Beaches · ~2 hr drive</div>
+            <h4>The Pacific Ocean</h4>
+            <p>Like the Atlantic, but the sun sets over it instead of rising. Laguna Beach, Huntington Beach, and Santa Monica are all an easy day trip.</p>
+            <a class="hotel-link" href="https://maps.google.com/?q=Laguna+Beach+CA" target="_blank">View on Google Maps</a>
+          </div>
+          <div class="hotel-card">
+            <div class="hotel-type">Anaheim · ~1.5–2 hr drive</div>
+            <h4>Disneyland</h4>
+            <p>Fun fact: Disneyland has LA in it while Disney World has ORL! The more you know!</p>
+            <a class="hotel-link" href="https://maps.google.com/?q=Disneyland+Resort+Anaheim" target="_blank">View on Google Maps</a>
+          </div>
+          <div class="hotel-card">
+            <div class="hotel-type">Los Angeles · ~2–2.5 hr drive</div>
+            <h4>Universal Studios Hollywood</h4>
+            <p>A movie-themed park with rides, shows, and the famous Studio Tour through real working backlots. No Islands of Adventure, though.</p>
+            <a class="hotel-link" href="https://maps.google.com/?q=Universal+Studios+Hollywood" target="_blank">View on Google Maps</a>
+          </div>
+          <div class="hotel-card">
+            <div class="hotel-type">San Diego · ~2.5 hr drive</div>
+            <h4>San Diego Zoo</h4>
+            <p>One of the world's best-known zoos, set in Balboa Park, with plenty of museums and gardens nearby to round out the day.</p>
+            <a class="hotel-link" href="https://maps.google.com/?q=San+Diego+Zoo" target="_blank">View on Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sec-ceremony" data-time="17">
+    <img src="images/photos/venue-1200.jpg" srcset="images/photos/venue-1200.jpg 1200w, images/photos/venue-2400.jpg 2400w" sizes="100vw" alt="The Flannery Exchange rooftop with palm trees and the San Jacinto mountains" loading="lazy" decoding="async" style="object-position:50% 70%" />
+    <div class="band-warm"></div><div class="band-shade"></div>
+    <div class="band-caption reveal"><div class="band-kicker">Sunday · 5:00 PM</div><div class="band-title">The ceremony</div></div>
+  </section>
+
+  <section class="panel" id="page-ceremony" data-time="17.2">
+    <div class="page-wrap reveal">
+
       <div class="page-label">The wedding day</div>
       <h1 class="page-title">Ceremony</h1>
       <div class="page-rule"></div>
@@ -128,12 +292,21 @@
       </div>
       <div class="notice">
         <strong>Parking:</strong> Flannery Exchange has a free parking lot on the Indian Canyon side. Street parking and paid lots are available throughout downtown.
-        Several hotels are within easy walking distance — see the Travel page for options nearby.
+        Several hotels are within easy walking distance — see Travel above for options nearby.
       </div>
+    </div>
+  </section>
 
-      <div class="page-section">
+  <section class="band" id="sec-reception" data-time="17.8">
+    <img src="images/photos/sunset-1200.jpg" srcset="images/photos/sunset-1200.jpg 1200w, images/photos/sunset-2400.jpg 2400w" sizes="100vw" alt="The sun setting behind Mount San Jacinto" loading="lazy" decoding="async" />
+    <div class="band-warm"></div><div class="band-shade"></div>
+    <div class="band-caption reveal"><div class="band-kicker">Cocktails at sunset</div><div class="band-title">The reception</div></div>
+  </section>
+
+  <section class="panel" id="page-reception" data-time="18.3">
+    <div class="page-wrap reveal">
       <div class="page-label">Drinks, dinner &amp; dancing</div>
-      <h2 class="page-title page-title--sub">Reception</h2>
+      <h1 class="page-title">Reception</h1>
       <div class="page-rule"></div>
       <p class="page-body">
         Keep enjoying mountain views after the ceremony as we party!
@@ -241,14 +414,18 @@
         Menu by Lulus Bistro Catering. Served buffet-style with bread and butter.
         Please note any additional dietary needs in your RSVP.
       </p>
-      </div>
     </div>
-    <footer><div class="names">Elliot &amp; Cassie</div><p>March 7, 2027 &nbsp;·&nbsp; Palm Springs, CA</p></footer>
-  </div>
+  </section>
 
-  <!-- ── Registry ── -->
-  <div class="page" id="page-registry" hidden data-coming-soon>
-    <div class="page-wrap">
+  <section class="band" id="sec-dancing" data-time="19.6">
+    <img src="images/photos/night-1200.jpg" srcset="images/photos/night-1200.jpg 1200w, images/photos/night-2400.jpg 2400w" sizes="100vw" alt="Wind turbines silhouetted against a purple dusk sky" loading="lazy" decoding="async" style="object-position:50% 65%" />
+    <div class="band-warm"></div><div class="band-shade"></div>
+    <div class="band-caption reveal"><div class="band-kicker">7:30 PM until 10</div><div class="band-title">Dancing</div></div>
+  </section>
+
+  <section class="panel" id="page-registry" data-time="20.5">
+    <div class="page-wrap reveal">
+
       <div class="page-label">Gifts</div>
       <h1 class="page-title">Registry</h1>
       <div class="page-rule"></div>
@@ -261,12 +438,11 @@
         <p>To embed your registry directly here, replace this box with your registry's <code>&lt;iframe&gt;</code> embed code, or update the buttons above with your real registry URLs.</p>
       </div>
     </div>
-    <footer><div class="names">Elliot &amp; Cassie</div><p>March 7, 2027 &nbsp;·&nbsp; Palm Springs, CA</p></footer>
-  </div>
+  </section>
 
-  <!-- ── RSVP ── -->
-  <div class="page" id="page-rsvp">
-    <div class="page-wrap">
+  <section class="panel" id="page-rsvp" data-time="21">
+    <div class="page-wrap reveal">
+
       <div class="page-label">Kindly reply by February 1, 2027</div>
       <h1 class="page-title">RSVP</h1>
       <div class="page-rule"></div>
@@ -317,163 +493,17 @@
         <p id="rsvp-detail"></p>
       </div>
     </div>
-    <footer><div class="names">Elliot &amp; Cassie</div><p>March 7, 2027 &nbsp;·&nbsp; Palm Springs, CA</p></footer>
-  </div>
+  </section>
 
-  <!-- ── Travel: hotels & airports ── -->
-  <div class="page" id="page-hotels" hidden data-coming-soon>
-    <div class="page-wrap">
-      <div class="page-label">Where to stay</div>
-      <h1 class="page-title">Nearby hotels &amp; stays</h1>
-      <div class="page-rule"></div>
-      <p class="page-body">
-        Flannery Exchange is right in the heart of downtown Palm Springs, so you'll have plenty of great options
-        within easy walking distance. We recommend booking early — March is peak season!
-      </p>
-      <div class="hotels-grid">
-        <div class="hotel-card">
-          <div class="hotel-type">Hotel · ~0.5 mi</div>
-          <div class="hotel-stars">★★★½</div>
-          <h4>Hyatt Palm Springs</h4>
-          <p>Right on Palm Canyon Drive — unbeatable location for walking to shops and restaurants. Great value, especially for solo travelers.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Hyatt+Palm+Springs" target="_blank">View on Google Maps</a>
-        </div>
-      </div>
-      <div class="notice">
-        <strong>March is peak season in Palm Springs</strong> — we strongly recommend booking your accommodation
-        as soon as possible to lock in the best rates and availability.
-      </div>
-
-      <div class="page-section">
-      <div class="page-label">Getting here</div>
-      <h2 class="page-title page-title--sub">Airports</h2>
-      <div class="page-rule"></div>
-      <p class="page-body">
-        We recognize this is a destination wedding to nearly all of our guests, and we are so grateful you're considering travelling to us! Palm Springs has its own airport just minutes from downtown, though that can come at a price. Other larger airports are within driving distance if you find better fares or want to make a road trip of it.
-      </p>
-      <div class="hotels-grid">
-        <div class="hotel-card">
-          <div class="hotel-type">Closest · ~10 min to downtown</div>
-          <h4>Palm Springs International (PSP)</h4>
-          <p>By far the easiest option. The airport is about three miles from the venue, with a quick taxi or rideshare into downtown. Many airlines fly in nonstop during the winter and spring season.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+International+Airport" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">~1 hr 15 min drive</div>
-          <h4>Ontario International (ONT)</h4>
-          <p>A smaller, easy-to-navigate airport east of Los Angeles. Often a good balance of fares and drive time, with a straightforward route out on I-10.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Ontario+International+Airport" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">~2–3 hr drive</div>
-          <h4>Los Angeles International (LAX)</h4>
-          <p>The most flights and often the lowest fares, but plan for LA traffic. Leaving outside rush hour makes a big difference.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Los+Angeles+International+Airport" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">~2.5 hr drive</div>
-          <h4>San Diego International (SAN)</h4>
-          <p>A good choice if you're coming from the south or want to add a few days on the coast.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=San+Diego+International+Airport" target="_blank">View on Google Maps</a>
-        </div>
-      </div>
-      <div class="notice">
-        <strong>Getting around:</strong> Downtown Palm Springs is very walkable, and rideshares are easy to find. If you fly into
-        one of the larger airports, you'll want a rental car. We recommend booking flights and cars early.
-      </div>
-      </div>
-    </div>
-    <footer><div class="names">Elliot &amp; Cassie</div><p>March 7, 2027 &nbsp;·&nbsp; Palm Springs, CA</p></footer>
-  </div>
-
-  <!-- ── Things to do ── -->
-  <div class="page" id="page-things" hidden data-coming-soon>
-    <div class="page-wrap">
-      <div class="page-label">Explore Palm Springs</div>
-      <h1 class="page-title">Things to do</h1>
-      <div class="page-rule"></div>
-      <p class="page-body">
-        Here are a few of our favorite ways to spend time in and around Palm Springs.
-      </p>
-      <div class="hotels-grid">
-        <div class="hotel-card">
-          <div class="hotel-type">Outdoors</div>
-          <h4>Palm Springs Aerial Tramway</h4>
-          <p>A rotating tram car climbs nearly 6,000 feet up Mount San Jacinto to 8,516 feet, with sweeping desert views and hiking trails at the top. It's usually ~30°F cooler up there, so bring a jacket!</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+Aerial+Tramway" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Casino · Downtown</div>
-          <h4>Agua Caliente Casino Palm Springs</h4>
-          <p>Slots, table games, and spots to eat and drink, right in downtown Palm Springs. Fun for a night out before or after the wedding.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Agua+Caliente+Casino+Palm+Springs" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Day trip · ~1 hr</div>
-          <h4>Joshua Tree National Park</h4>
-          <p>Otherworldly rock formations, its namesake trees, and some of the best stargazing in SoCal. Fun fact: this is where our engagement pictures were taken!</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Joshua+Tree+National+Park" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Art &amp; design</div>
-          <h4>Palm Springs Art Museum</h4>
-          <p>Contemporary art, architecture, and design exhibits right downtown.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+Art+Museum" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Museum</div>
-          <h4>Palm Springs Air Museum</h4>
-          <p>A hangar full of World War II–era and later aircraft, some still flying, right next to the airport. Great for kids and aviation fans.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+Air+Museum" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Shopping &amp; dining · ~30 min</div>
-          <h4>El Paseo</h4>
-          <p>Palm Desert's palm-lined boulevard of boutiques, galleries, and restaurants. Perfect for an afternoon of browsing and a long lunch.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=El+Paseo+Palm+Desert" target="_blank">View on Google Maps</a>
-        </div>
-      </div>
-
-      <div class="page-section">
-        <div class="page-label">Make it a vacation</div>
-        <h2 class="page-title page-title--sub">SoCal</h2>
-        <div class="page-rule"></div>
-        <p class="page-body">
-          Palm Springs is an easy drive from some of SoCal's best-known spots if you'd like to add a few days to your trip.
-        </p>
-        <div class="hotels-grid">
-          <div class="hotel-card">
-            <div class="hotel-type">Beaches · ~2 hr drive</div>
-            <h4>The Pacific Ocean</h4>
-            <p>Like the Atlantic, but the sun sets over it instead of rising. Laguna Beach, Huntington Beach, and Santa Monica are all an easy day trip.</p>
-            <a class="hotel-link" href="https://maps.google.com/?q=Laguna+Beach+CA" target="_blank">View on Google Maps</a>
-          </div>
-          <div class="hotel-card">
-            <div class="hotel-type">Anaheim · ~1.5–2 hr drive</div>
-            <h4>Disneyland</h4>
-            <p>Fun fact: Disneyland has LA in it while Disney World has ORL! The more you know!</p>
-            <a class="hotel-link" href="https://maps.google.com/?q=Disneyland+Resort+Anaheim" target="_blank">View on Google Maps</a>
-          </div>
-          <div class="hotel-card">
-            <div class="hotel-type">Los Angeles · ~2–2.5 hr drive</div>
-            <h4>Universal Studios Hollywood</h4>
-            <p>A movie-themed park with rides, shows, and the famous Studio Tour through real working backlots. No Islands of Adventure, though.</p>
-            <a class="hotel-link" href="https://maps.google.com/?q=Universal+Studios+Hollywood" target="_blank">View on Google Maps</a>
-          </div>
-          <div class="hotel-card">
-            <div class="hotel-type">San Diego · ~2.5 hr drive</div>
-            <h4>San Diego Zoo</h4>
-            <p>One of the world's best-known zoos, set in Balboa Park, with plenty of museums and gardens nearby to round out the day.</p>
-            <a class="hotel-link" href="https://maps.google.com/?q=San+Diego+Zoo" target="_blank">View on Google Maps</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <footer><div class="names">Elliot &amp; Cassie</div><p>March 7, 2027 &nbsp;·&nbsp; Palm Springs, CA</p></footer>
-  </div>
+  <footer class="site-footer" data-time="21">
+    <div class="names">Elliot &amp; Cassie</div>
+    <p>March 7, 2027 &nbsp;·&nbsp; Palm Springs, CA</p>
+    <p class="credits">Sunset over San Jacinto: NPS / Brad Sutton (public domain) · Windmills at dusk: Carol M. Highsmith, Library of Congress (public domain)</p>
+  </footer>
 
 </div><!-- /#site -->
 
 <script src="script.js"></script>
+<script src="onepage.js"></script>
 </body>
 </html>
