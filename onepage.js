@@ -1,15 +1,17 @@
-// The one-page site. Loads after script.js, which still runs the
-// password gate, countdown and RSVP. This file adds:
-//  - the sky: colors follow the time of day of whatever section is on screen
-//  - parallax: photos in the bands move a little slower than the page
+// The one-page site. Loads after script.js, which runs the password gate, countdown and RSVP.
+// This file adds, in order:
+//  - the sky: the time-of-day tint over the photos follows whatever section is on screen
 //  - the timeline nav: one click to any section; the stop you're at is highlighted
-//    and a gold line fills in as you move through the day
+//    and a clay line fills in as you move through the day
+//  - the airports map
+//  - the cover-flow card stacks on phones
+//  - the photos behind the panels
 (function() {
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
 
   // Sky colors through the day, by hour (17 = 5 PM).
-  // top/bottom: sky gradient. warm: soft-light wash over photos. shade: darkening over photos.
+  // top/bottom: sky gradient. warm: soft-light wash over the photos. shade: darkening over the photos.
   var SKY = [
     { t: 12,   top: [79, 143, 208], bottom: [207, 228, 244], warm: [255, 190, 120, 0],    shade: [8, 12, 35, 0] },
     { t: 14,   top: [86, 146, 205], bottom: [226, 228, 218], warm: [255, 190, 120, .10],  shade: [8, 12, 35, 0] },
@@ -32,13 +34,13 @@
     function blend(key) { return a[key].map(function(v, j) { return mix(v, b[key][j], k); }); }
     root.style.setProperty("--sky-top", rgb(blend("top")));
     root.style.setProperty("--sky-bottom", rgb(blend("bottom")));
-    root.style.setProperty("--warm", rgba(blend("warm")));
-    root.style.setProperty("--shade", rgba(blend("shade")));
+    root.style.setProperty("--sky-warm", rgba(blend("warm")));
+    root.style.setProperty("--sky-shade", rgba(blend("shade")));
   }
 
   // Each [data-time] element marks an hour. The hour at the middle of the screen is
   // interpolated between the nearest marks above and below.
-  var marks = [], bands = [], stops = [], navBar = null, lastActive = -1;
+  var marks = [], stops = [], navBar = null, lastActive = -1;
 
   // Phone bar: the line from each dot to the next one, measured because labels differ in width
   function layoutNav() {
@@ -73,15 +75,6 @@
     var vh = window.innerHeight, mid = window.scrollY + vh / 2;
     paintSky(hourAt(mid));
 
-    if (!reduceMotion) {
-      bands.forEach(function(img) {
-        var r = img.parentNode.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) return;
-        var offset = (r.top + r.height / 2 - vh / 2) * -0.12;
-        img.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
-      });
-    }
-
     // Timeline: the current stop is the last one whose section has reached the middle of
     // the screen. Each stop's line fills as you scroll toward the next stop.
     var tops = stops.map(function(s) { return s.target.getBoundingClientRect().top - vh / 2; });
@@ -112,16 +105,13 @@
     el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
-  // Buttons and links in the text (like "RSVP now") call showPage(). script.js's checkPw() also calls showPage("home").
+  // Buttons in the text (like "RSVP now") call showPage("rsvp"); script.js calls showPage("home") after the password.
   window.showPage = function(id) {
     var el = document.getElementById("page-" + id);
     if (el) goTo(el);
   };
-  // There is no menu to open or close in this design
-  window.toggleNav = window.closeNav = function() {};
 
   function init() {
-    bands = Array.prototype.slice.call(document.querySelectorAll(".band > img"));
     navBar = document.querySelector(".daynav ol");
     stops = Array.prototype.map.call(document.querySelectorAll(".daynav a"), function(a) {
       var target = document.getElementById(a.getAttribute("href").slice(1));
@@ -213,7 +203,7 @@
   svg.innerHTML =
     '<rect class="am-ocean" width="' + W + '" height="' + H + '"/>' +
     '<path class="am-land" d="' + path(LAND) + ' Z"/>' +
-    '<path class="am-land am-island" d="' + path(CATALINA) + ' Z"/>' +
+    '<path class="am-land" d="' + path(CATALINA) + ' Z"/>' +
     '<path class="am-border" d="' + path(BORDER) + '"/>' +
     [I5, I10].map(function(r) { return '<path class="am-road-casing" d="' + path(r) + '"/>'; }).join("") +
     [I5, I10].map(function(r) { return '<path class="am-road" d="' + path(r) + '"/>'; }).join("") +
@@ -230,6 +220,11 @@
   var pins = root.querySelector(".airmap-pins"), pop = document.getElementById("airmap-pop");
   var canvas = root.querySelector(".airmap-canvas");
   var current = null;
+  // Phones: a soft wash over the map that leaves a clear circle around the selected pin
+  var spot = document.createElement("span");
+  spot.className = "airmap-spot";
+  spot.setAttribute("aria-hidden", "true");
+  pins.parentNode.insertBefore(spot, pins);
   window.AIRPORTS.forEach(function(a) {
     var xy = px(a.lat, a.lon);
     var b = document.createElement("button");
@@ -262,9 +257,15 @@
     if (!current) return;
     var wide = canvas.clientWidth >= 620;
     root.classList.toggle("airmap--wide", wide);
-    if (!wide) { pop.style.left = pop.style.top = ""; pop.style.removeProperty("--caret"); return; }
     var cw = canvas.clientWidth, ch = canvas.clientHeight;
     var x = current.pin.offsetLeft, y = current.pin.offsetTop, pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 30;
+    if (!wide) {
+      pop.style.left = pop.style.top = "";
+      pop.style.setProperty("--caret", Math.min(Math.max(24, x), cw - 24) + "px");
+      spot.style.setProperty("--sx", x + "px");
+      spot.style.setProperty("--sy", y + "px");
+      return;
+    }
     var below = y / ch < 0.5;
     var left = Math.min(Math.max(12, x - pw / 2), cw - pw - 12);
     pop.style.left = left + "px";
@@ -420,8 +421,46 @@
   });
 })();
 
-// The reception menu starts open on computers, folded on phones and tablets
+// Photos behind the panels. Each band's photo (and its time-of-day tint) moves into a layer
+// that runs from the top of its band down to the next band. Inside that layer the photo is
+// sticky: it scrolls in with its band, then holds still while the panels slide up over it,
+// until the next band's photo fades in over it. The bands keep only their captions.
 (function() {
-  var menu = document.getElementById("menu-details");
-  if (menu && window.matchMedia("(min-width: 900px)").matches) menu.open = true;
+  var site = document.getElementById("site");
+  var bandEls = Array.prototype.slice.call(document.querySelectorAll("#site .band"));
+  if (!site || !bandEls.length) return;
+
+  var holder = document.createElement("div");
+  holder.className = "backdrops";
+  holder.setAttribute("aria-hidden", "true");
+  var layers = bandEls.map(function(band) {
+    var layer = document.createElement("div"), pin = document.createElement("div");
+    layer.className = "backdrop" + (band.classList.contains("band--hero") ? " backdrop--hero" : "");
+    pin.className = "backdrop-pin";
+    // Move the photo and its tints (not copy them), so each photo still loads once
+    Array.prototype.slice.call(band.children).forEach(function(el) {
+      if (el.tagName === "IMG" || el.classList.contains("band-warm") || el.classList.contains("band-shade")) pin.appendChild(el);
+    });
+    layer.appendChild(pin);
+    holder.appendChild(layer);
+    return { band: band, el: layer };
+  });
+  site.insertBefore(holder, site.firstChild);
+
+  function layout() {
+    var top0 = site.getBoundingClientRect().top, total = site.offsetHeight;
+    var tops = layers.map(function(l) { return l.band.getBoundingClientRect().top - top0; });
+    layers.forEach(function(l, i) {
+      var fade = i + 1 < layers.length ? Math.round(layers[i + 1].band.offsetHeight * 0.3) : 0;
+      l.el.style.top = tops[i] + "px";
+      // Reach a little into the next band, under the part where the next photo fades in
+      l.el.style.height = ((i + 1 < layers.length ? tops[i + 1] + fade : total) - tops[i]) + "px";
+      l.el.style.setProperty("--fade", Math.round(l.band.offsetHeight * 0.3) + "px");
+    });
+  }
+  // Re-measure whenever the page's height changes (photos and fonts loading, the menu opening, RSVP steps)
+  if ("ResizeObserver" in window) new ResizeObserver(layout).observe(site);
+  window.addEventListener("resize", layout);
+  window.addEventListener("load", layout);
+  layout();
 })();

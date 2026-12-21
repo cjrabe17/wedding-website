@@ -23,10 +23,11 @@ function isKidsFamily(party) {
 // Once the right password is entered, it's remembered in this browser
 // (localStorage) so refreshing or coming back later skips the gate.
 // The guest password opens the site as guests see it. The admin password also
-// shows the pages marked data-coming-soon in index.html. To log in as admin on a
-// browser that already entered the guest password, visit idointhedesert.com/?admin
+// shows anything marked data-coming-soon (and hidden) in index.html, for
+// previewing a section before guests see it. To log in as admin on a browser
+// that already entered the guest password, visit idointhedesert.com/?admin
 // Only a SHA-256 hash of the admin password is kept here. Note that this is a
-// convenience, not security: the hidden pages are still in the page source.
+// convenience, not security: hidden sections are still in the page source.
 var UNLOCK_KEY = "ec-unlocked";
 var GUEST_PASSWORD = "palmsprings";
 var ADMIN_HASH = "50a575116a0cfc270c695fe93bd4ab4478f900bbb5bba66da0e18f98d24626be";
@@ -57,17 +58,12 @@ function unlock(level) {
   document.documentElement.classList.add("unlocked");
   document.documentElement.classList.toggle("admin", level === "admin");
   if (level === "admin") showHiddenPages();
-  showPage("home");
+  showPage("home"); // in onepage.js
   initCountdown();
 }
 
 function showHiddenPages() {
   document.querySelectorAll("[data-coming-soon]").forEach(function(el) { el.hidden = false; });
-}
-
-function exitAdmin() {
-  try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (e) {}
-  location.reload();
 }
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -81,37 +77,6 @@ document.addEventListener("DOMContentLoaded", function() {
       lookupGuest();
     }
   });
-});
-
-// ── Page navigation ──────────────────────────────────────────────────────────
-function showPage(id) {
-  // Pages marked `hidden` in index.html aren't live yet; send visitors home instead.
-  var target = document.getElementById("page-" + id);
-  if (!target || target.hidden) id = "home";
-  document.querySelectorAll(".page").forEach(function(p) { p.classList.remove("active"); });
-  document.getElementById("page-" + id).classList.add("active");
-  document.querySelectorAll(".nav-link").forEach(function(l) {
-    l.classList.toggle("active", l.getAttribute("onclick") && l.getAttribute("onclick").includes("'" + id + "'"));
-  });
-  closeNav();
-  document.getElementById("site").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-// ── Mobile menu ──────────────────────────────────────────────────────────────
-function toggleNav(force) {
-  var nav = document.querySelector("nav");
-  var open = typeof force === "boolean" ? force : !nav.classList.contains("open");
-  nav.classList.toggle("open", open);
-  document.querySelector(".nav-toggle").setAttribute("aria-expanded", open ? "true" : "false");
-}
-function closeNav() { toggleNav(false); }
-
-document.addEventListener("keydown", function(e) {
-  if (e.key === "Escape") closeNav();
-});
-document.addEventListener("click", function(e) {
-  var nav = document.querySelector("nav");
-  if (nav.classList.contains("open") && !nav.contains(e.target)) closeNav();
 });
 
 // ── Countdown timer ──────────────────────────────────────────────────────────
@@ -210,7 +175,7 @@ function rsvpBack() {
   window._currentParty = null;
 }
 
-
+// ── RSVP: Step 2 — who's coming ──────────────────────────────────────────────
 function buildPartyStep(party, matchedGuest) {
   var first = matchedGuest.split(" ")[0];
   var named = party.filter(function(g) { return !isPlusOne(g); });
@@ -239,8 +204,7 @@ function buildPartyStep(party, matchedGuest) {
           '<button class="tog-btn no" data-idx="' + i + '" onclick="toggleAttend(' + i + ',\'no\')">No guest</button>' +
         '</div>' +
         '<div class="guest-detail-area" id="detail-' + i + '">' +
-          '<input class="meal-input" id="plus-name-' + i + '" placeholder="Your guest\'s full name" autocomplete="off" />' +
-          '<input class="meal-input" id="meal-' + i + '" placeholder="Dietary restrictions or notes (optional)" />' +
+          '<input class="plus-name-input" id="plus-name-' + i + '" placeholder="Your guest\'s full name" autocomplete="off" />' +
         '</div>';
       rows.appendChild(row);
       return;
@@ -250,9 +214,6 @@ function buildPartyStep(party, matchedGuest) {
       '<div class="attend-toggle">' +
         '<button class="tog-btn yes" data-idx="' + i + '" onclick="toggleAttend(' + i + ',\'yes\')">Attending</button>' +
         '<button class="tog-btn no" data-idx="' + i + '" onclick="toggleAttend(' + i + ',\'no\')">Declining</button>' +
-      '</div>' +
-      '<div class="guest-detail-area" id="detail-' + i + '">' +
-        '<input class="meal-input" id="meal-' + i + '" placeholder="Dietary restrictions or notes (optional)" />' +
       '</div>';
     rows.appendChild(row);
   });
@@ -320,16 +281,15 @@ function submitRsvp() {
   var someoneAttending = attending.length > 0;
   var guests = party.map(function(g, i) {
     var yes = !!document.querySelector('.tog-btn.yes[data-idx="' + i + '"].selected');
-    var notes = document.getElementById("meal-" + i);
     if (isPlusOne(g)) {
       return {
         name: yes ? document.getElementById("plus-name-" + i).value.trim() : "(no guest)",
         plusOne: true,
         attending: yes && someoneAttending,
-        notes: yes && notes ? notes.value.trim() : ""
+        notes: "" // the sheet still has a "Dietary / notes" column; dietary needs now go in the note for the couple
       };
     }
-    return { name: g, plusOne: false, attending: yes, notes: yes && notes ? notes.value.trim() : "" };
+    return { name: g, plusOne: false, attending: yes, notes: "" };
   });
   var payload = {
     party: party.filter(function(g) { return !isPlusOne(g); }).join(", "),
