@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elliot & Cassie — March 7, 2027</title>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="onepage.css" />
   <script>
     // Skip the password gate if this browser already entered it (see script.js).
     // Visiting with ?admin always shows the gate, so a guest browser can switch to admin.
@@ -81,12 +80,52 @@
         <div class="page-label">A bi-coastal and trans-Atlantic love story</div>
         <h2 class="page-title page-title--sub">Our story</h2>
         <div class="page-rule"></div>
-        <div class="story-grid">
-          <figure class="big"><img src="images/photos/ring.jpg" alt="Cassie showing her ring over Elliot's shoulder in Joshua Tree" loading="lazy" /></figure>
-          <figure class="tall"><img src="images/photos/shadows.jpg" alt="Our two shadows on the sand in Joshua Tree" loading="lazy" /></figure>
-          <figure class="tall"><img src="images/photos/beach.jpg" alt="Elliot and Cassie walking hand in hand on the beach at sunset" loading="lazy" /></figure>
-          <figure class="big"><img src="images/photos/kylemore.jpg" alt="Kylemore Abbey reflected in the lake" loading="lazy" /><figcaption><strong>Kylemore Abbey, Ireland</strong>Where we got engaged</figcaption></figure>
-          <figure class="big"><img src="images/photos/laugh.jpg" alt="Elliot and Cassie laughing" loading="lazy" /><figcaption><strong>Joshua Tree</strong>Our engagement photos</figcaption></figure>
+        <!-- One stack of photos per chapter. The first photo in each stack is the one on top.
+             Click the top photo to see it full size (data-full); the rest of its stack follows. -->
+        <div class="story-chapters">
+          <div class="story-chapter">
+            <div class="story-where">01 · East Coast</div>
+            <h3 class="story-title">Where it started</h3>
+            <div class="card-grid photo-stack">
+              <figure class="card photo"><img src="images/photos/story/orlando-lights-800.jpg" data-full="images/photos/story/orlando-lights-1600.jpg" alt="Cassie kissing Elliot's cheek under glowing lanterns" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/beach.jpg" data-full="images/photos/beach.jpg" alt="Elliot and Cassie walking hand in hand on the beach at sunset" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/orlando-barn-800.jpg" data-full="images/photos/story/orlando-barn-1600.jpg" alt="Cassie and Elliot dressed up in front of a red barn" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/orlando-paint-800.jpg" data-full="images/photos/story/orlando-paint-1600.jpg" alt="Cassie and Elliot in paint-splattered suits and goggles" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/orlando-christmas-800.jpg" data-full="images/photos/story/orlando-christmas-1600.jpg" alt="Cassie and Elliot in cowboy hats dancing by a Christmas tree" loading="lazy" style="object-position:50% 42%" /></figure>
+            </div>
+          </div>
+          <div class="story-chapter">
+            <div class="story-where">02 · Ireland</div>
+            <h3 class="story-title">Where we got engaged</h3>
+            <div class="card-grid photo-stack">
+              <figure class="card photo"><img src="images/photos/story/ireland-ring-800.jpg" data-full="images/photos/story/ireland-ring-1600.jpg" alt="The engagement ring in its box" loading="lazy" style="object-position:50% 72%" /></figure>
+              <figure class="card photo"><img src="images/photos/kylemore.jpg" data-full="images/photos/kylemore.jpg" alt="Kylemore Abbey reflected in the lake" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/ireland-champagne-800.jpg" data-full="images/photos/story/ireland-champagne-1600.jpg" alt="Elliot and Cassie toasting with champagne" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/ireland-cliffs-800.jpg" data-full="images/photos/story/ireland-cliffs-1600.jpg" alt="Elliot and Cassie taking a selfie on a windy Irish coast" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/ireland-burren-800.jpg" data-full="images/photos/story/ireland-burren-1600.jpg" alt="Elliot and Cassie standing on rocky limestone in Ireland" loading="lazy" /></figure>
+            </div>
+          </div>
+          <div class="story-chapter">
+            <div class="story-where">03 · 5 Days, 3 Dogs, 1 RV</div>
+            <h3 class="story-title">The big move</h3>
+            <div class="card-grid photo-stack">
+              <figure class="card photo"><img src="images/photos/story/move-rv-800.jpg" data-full="images/photos/story/move-rv-1600.jpg" alt="Elliot driving and Cassie riding along in the RV" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/move-sunset-800.jpg" data-full="images/photos/story/move-sunset-1600.jpg" alt="Elliot and Cassie at sunset in the desert on the drive west" loading="lazy" /></figure>
+            </div>
+          </div>
+          <div class="story-chapter">
+            <div class="story-where">04 · West Coast</div>
+            <h3 class="story-title">West coast, best coast</h3>
+            <div class="card-grid photo-stack">
+              <figure class="card photo"><img src="images/photos/laugh.jpg" data-full="images/photos/laugh.jpg" alt="Elliot and Cassie laughing" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/ring.jpg" data-full="images/photos/ring.jpg" alt="Cassie showing her ring over Elliot's shoulder in Joshua Tree" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/griffith-800.jpg" data-full="images/photos/story/griffith-1600.jpg" alt="Elliot and Cassie on the steps of Griffith Observatory" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/san-diego-800.jpg" data-full="images/photos/story/san-diego-1600.jpg" alt="Cassie and Elliot posing on a Jeep under the palm trees in San Diego" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/cactus-night-800.jpg" data-full="images/photos/story/cactus-night-1600.jpg" alt="Elliot and Cassie goofing around in a cactus garden at night" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/story/joshua-tree-sign-800.jpg" data-full="images/photos/story/joshua-tree-sign-1600.jpg" alt="Elliot and Cassie at the Joshua Tree National Park sign" loading="lazy" /></figure>
+              <figure class="card photo"><img src="images/photos/shadows.jpg" data-full="images/photos/shadows.jpg" alt="Our two shadows on the sand in Joshua Tree" loading="lazy" style="object-position:50% 40%" /></figure>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -160,31 +199,36 @@
       <h1 class="page-title">Nearby hotels &amp; stays</h1>
       <div class="page-rule"></div>
       <p class="page-body">
-        Palm Springs is famous for its boutique hotels. We recommend booking early — March is peak season!
+        Palm Springs is famous for its boutique hotels, but even the biggest chains have mid-centry modern charm around here. We recommend booking early — March is peak season!
       </p>
-      <div class="hotels-grid">
-        <div class="hotel-card">
-          <div class="hotel-type">Hotel · ~0.8 mi</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label">Motel · ~1 mi</div>
+          <h4>Trixie Motel</h4>
+          <p>Drag queen Trixie Mattel's very pink, very themed motel just off Palm Canyon Drive.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Trixie+Motel+210+W+Stevens+Rd+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
+          <div class="card-label">Hotel · ~0.8 mi</div>
           <h4>Kimpton Rowan Palm Springs</h4>
           <p>Downtown on Tahquitz Canyon Way with a rooftop pool, bars and the best dinner-time mountain views.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Kimpton+Rowan+Palm+Springs" target="_blank">View on Google Maps</a>
+          <a class="card-link" href="https://maps.google.com/?q=Kimpton+Rowan+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Hotel · ~1 mi</div>
-          <h4>Best Western Plus Las Brisas Hotel</h4>
-          <p>A relaxed, budget-friendly stay a short walk from downtown with a pool and mountain views.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Best+Western+Plus+Las+Brisas+Hotel+Palm+Springs" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Hotel · ~0.5 mi</div>
+        <div class="card">
+          <div class="card-label">Hotel · ~0.5 mi</div>
           <h4>Hyatt Palm Springs</h4>
           <p>Right on Palm Canyon Drive — unbeatable location for walking to shops and restaurants.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Hyatt+Palm+Springs" target="_blank">View on Google Maps</a>
+          <a class="card-link" href="https://maps.google.com/?q=Hyatt+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
+          <div class="card-label">Hotel · ~1 mi</div>
+          <h4>Best Western Plus Las Brisas Hotel</h4>
+          <p>A relaxed, budget-friendly stay a short walk from downtown with a pool and mountain views.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Best+Western+Plus+Las+Brisas+Hotel+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
       </div>
       <div class="notice">
-        <strong>March is peak season in Palm Springs</strong> — we strongly recommend booking your accommodation
-        as soon as possible.
+        <strong>March is peak season in Palm Springs</strong> and we discovered a two-week tennis tournament will be happening in nearby Indian Wells surrounding our wedding weekend, so we strongly recommend booking your stay ASAP!
       </div>
 
       <div class="page-section">
@@ -192,9 +236,9 @@
       <h2 class="page-title page-title--sub">Airports</h2>
       <div class="page-rule"></div>
       <p class="page-body">
-        We recognize this is a destination wedding to nearly all of our guests, and we are so grateful you're considering travelling to us! Palm Springs has its own airport just minutes from downtown, though that can come at a price. Other larger airports are within driving distance if you find better fares or want to make a road trip of it.
+        We recognize this is a destination wedding for nearly all of our guests, and we are so grateful you're considering travelling to us! Palm Springs has its own airport just minutes from downtown, though that can come at a price. Other larger airports are within driving distance if you find better fares or want to make a road trip of it.
       </p>
-      <!-- Airports as a map: each pin sits at the airport's real location. The selected airport's details show as a popover on wide screens and as a card under the map on phones (onepage.js). -->
+      <!-- Airports as a map: each pin sits at the airport's real location. The selected airport's details show as a popover on wide screens and as a card under the map on phones (script.js). -->
       <div class="airmap" id="airmap">
         <div class="airmap-canvas">
           <div class="airmap-stage">
@@ -223,7 +267,7 @@
       </script>
       <div class="notice">
         <strong>Getting around:</strong> Downtown Palm Springs is very walkable, and rideshares are easy to find. If you fly into
-        one of the larger airports, you'll want a rental car. We recommend booking flights and cars early. If you need any advice, let us know!
+        one of the larger airports, you'll want a rental car. We recommend booking flights and cars early. If you need any help or advice, let us know!
       </div>
     </div>
   </section>
@@ -243,42 +287,121 @@
       <p class="page-body">
         Here are a few of our favorite ways to spend time in and around Palm Springs.
       </p>
-      <div class="hotels-grid">
-        <div class="hotel-card">
-          <div class="hotel-type">Outdoors</div>
+      <h3 class="card-group-title">Get outside</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label">Palm Springs · ~10 min</div>
           <h4>Palm Springs Aerial Tramway</h4>
-          <p>A rotating tram car climbs nearly 6,000 feet up Mount San Jacinto to 8,516 feet, with sweeping desert views and hiking trails at the top. It's usually ~30°F cooler up there, so bring a jacket!</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+Aerial+Tramway" target="_blank">View on Google Maps</a>
+          <p>A rotating tram car climbs nearly 6,000' up Mount San Jacinto to 8,516' with breathtaking views and hiking trails at the top. It's usually ~30°F cooler up there, so bring a jacket!</p>
+          <a class="card-link" href="https://maps.google.com/?q=Palm+Springs+Aerial+Tramway" target="_blank">View on Google Maps</a>
         </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Casino · Downtown</div>
-          <h4>Agua Caliente Casino Palm Springs</h4>
-          <p>Slots, table games, and spots to eat and drink, right in downtown Palm Springs. Fun for a night out before or after the wedding.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Agua+Caliente+Casino+Palm+Springs" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Day trip · ~1 hr</div>
+        <div class="card">
+          <div class="card-label">Day trip · ~1 hr</div>
           <h4>Joshua Tree National Park</h4>
           <p>Otherworldly rock formations, its namesake trees, and some of the best stargazing in SoCal. Fun fact: this is where our engagement pictures were taken!</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Joshua+Tree+National+Park" target="_blank">View on Google Maps</a>
+          <a class="card-link" href="https://maps.google.com/?q=Joshua+Tree+National+Park" target="_blank">View on Google Maps</a>
         </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Art &amp; design</div>
+        <div class="card">
+          <div class="card-label">Palm Springs · ~5 min</div>
+          <h4>Moorten Botanical Garden</h4>
+          <p>A small, family-run garden packed with cacti, succulents, and desert plants from around the world, including Venus Fly Traps. We looked into having our wedding here!</p>
+          <a class="card-link" href="https://maps.google.com/?q=Moorten+Botanical+Garden+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
+          <div class="card-label">Hiking · ~15 min</div>
+          <h4>Indian Canyons</h4>
+          <p>Trails through palm oases on the ancestral lands of the Agua Caliente Band of Cahuilla Indians. Palm Canyon is one of the largest fan palm oases in the world. There's an entry fee, and mornings are best before it warms up.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Indian+Canyons+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+      </div>
+
+      <h3 class="card-group-title">Shop &amp; play</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label">Casino · Downtown</div>
+          <h4>Agua Caliente Casino Palm Springs</h4>
+          <p>Slots, table games, and spots to eat and drink, right in downtown Palm Springs. Fun for a night out before or after the wedding.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Agua+Caliente+Casino+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
+          <div class="card-label">Palm Desert · ~30 min</div>
+          <h4>El Paseo</h4>
+          <p>Called the Rodeo Drive of the Desert, this palm-lined boulevard of boutiques, galleries, and restaurants is perfect for an afternoon of browsing and a long lunch.</p>
+          <a class="card-link" href="https://maps.google.com/?q=El+Paseo+Palm+Desert" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
+          <div class="card-label">Downtown &amp; Uptown</div>
+          <h4>Palm Canyon Drive</h4>
+          <p>The main drag through downtown and the Uptown Design District with vintage and mid-century modern shops, boutiques, and galleries. Also the regular location for the desert's pride parade. Our venue is right in the middle of it!</p>
+          <a class="card-link" href="https://maps.google.com/?q=Uptown+Design+District+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
+          <div class="card-label">Cabazon · ~25 min</div>
+          <h4>Desert Hills Premium Outlets</h4>
+          <p>Designer outlet stores just off the 10, which is an easy stop if you're driving in from or out of LA.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Desert+Hills+Premium+Outlets+Cabazon" target="_blank">View on Google Maps</a>
+        </div>
+      </div>
+
+      <h3 class="card-group-title">See &amp; learn</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label">Art &amp; design · Downtown</div>
           <h4>Palm Springs Art Museum</h4>
           <p>Contemporary art, architecture, and design exhibits right downtown.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+Art+Museum" target="_blank">View on Google Maps</a>
+          <a class="card-link" href="https://maps.google.com/?q=Palm+Springs+Art+Museum" target="_blank">View on Google Maps</a>
         </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Museum</div>
+        <div class="card">
+          <div class="card-label">Aviation · ~10 min</div>
           <h4>Palm Springs Air Museum</h4>
-          <p>A hangar full of World War II–era and later aircraft, some still flying, right next to the airport. Great for kids and aviation fans.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=Palm+Springs+Air+Museum" target="_blank">View on Google Maps</a>
+          <p>A hangar full of World War II–era and later aircraft--some still flying--right next to the airport.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Palm+Springs+Air+Museum" target="_blank">View on Google Maps</a>
         </div>
-        <div class="hotel-card">
-          <div class="hotel-type">Shopping &amp; dining · ~30 min</div>
-          <h4>El Paseo</h4>
-          <p>Palm Desert's palm-lined boulevard of boutiques, galleries, and restaurants. Perfect for an afternoon of browsing and a long lunch.</p>
-          <a class="hotel-link" href="https://maps.google.com/?q=El+Paseo+Palm+Desert" target="_blank">View on Google Maps</a>
+        <div class="card">
+          <div class="card-label">Animals · ~30 min</div>
+          <h4>The Living Desert Zoo and Gardens</h4>
+          <p>We haven't had a chance to visit this zoo and botanical garden just yet, but we can't wait until we get the chance.</p>
+          <a class="card-link" href="https://maps.google.com/?q=The+Living+Desert+Zoo+and+Gardens" target="_blank">View on Google Maps</a>
+        </div>
+      </div>
+
+      <h3 class="card-group-title">Eat &amp; drink</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label">Mexican · Downtown</div>
+          <h4>Tac/Quila</h4>
+          <p>Michelin-recognized tacos and more with a long tequila and mezcal list. You simply must get the Beer Tempura Avocado Bites.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Tac%2FQuila+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
+          <div class="card-label">Sushi &amp; whiskey · Uptown</div>
+          <h4>Sandfish</h4>
+          <p>Modern sushi paired with one of the area's best whiskey collections with a cool patio made out of shipping containers. Just up the street from our venue.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Sandfish+Sushi+%26+Whiskey+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
+          <div class="card-label">Mexican · Downtown</div>
+          <h4>Maleza</h4>
+          <p>The Drift hotel's award-winning restaurant that has perfected how an indoor-outdoor vibe should feel. You could gorge yourself purely on their masa/queso biscuits.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Maleza+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
+          <div class="card-label">Steakhouse · Downtown</div>
+          <h4>Melvyn's</h4>
+          <p>Sinatra was apparently a regular at this Old Hollywood estate. You'll easily get the meat sweats if you order the Chateaubriand for two like we did (and it was worth it).</p>
+          <a class="card-link" href="https://maps.google.com/?q=Melvyn%27s+Ingleside+Palm+Springs" target="_blank">View on Google Maps</a>
+        </div>
+        <!-- <div class="card">
+          <div class="card-label">Japanese · Indian Wells · ~35 min</div>
+          <h4>Nobu</h4>
+          <p>Inside the Indian Wells Tennis Garden. They have a to-die-for lemon desert that looks like a tennis ball.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Nobu+Indian+Wells" target="_blank">View on Google Maps</a>
+        </div> -->
+        <div class="card">
+          <div class="card-label">Mexican · North Palm Springs · ~15 min</div>
+          <h4>Jalisco Restaurant</h4>
+          <p>Yes, this restaurant is attached to a mom-and-pop tire shop, but this unassuming local food spot has some of the best authentic Mexican we get regularly. Quick service with that good grease.</p>
+          <a class="card-link" href="https://maps.google.com/?q=Jalisco+Restaurant+17725+N+Indian+Canyon+Dr+North+Palm+Springs+CA" target="_blank">View on Google Maps</a>
         </div>
       </div>
 
@@ -289,30 +412,42 @@
         <p class="page-body">
           If you want to stay a little longer and explore SoCal, here are some great options!
         </p>
-        <div class="hotels-grid">
-          <div class="hotel-card">
-            <div class="hotel-type">Beaches · ~2 hr drive</div>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-label">Beaches · ~2 hr drive</div>
             <h4>The Pacific Ocean</h4>
-            <p>Like the Atlantic, but the sun sets over it instead of rising. Laguna Beach, Huntington Beach, and Santa Monica are all an easy day trip.</p>
-            <a class="hotel-link" href="https://maps.google.com/?q=Laguna+Beach+CA" target="_blank">View on Google Maps</a>
+            <p>Like the Atlantic Ocean, but the sun sets over it instead of rises. Laguna Beach, Huntington Beach, and Santa Monica are all an easy day trip.</p>
+            <a class="card-link" href="https://maps.google.com/?q=Laguna+Beach+CA" target="_blank">View on Google Maps</a>
           </div>
-          <div class="hotel-card">
-            <div class="hotel-type">Anaheim · ~1.5–2 hr drive</div>
+          <div class="card">
+            <div class="card-label">Anaheim · ~1.5–2 hr drive</div>
             <h4>Disneyland</h4>
-            <p>Fun fact: Disneyland has LA in it while Disney World has ORL! The more you know!</p>
-            <a class="hotel-link" href="https://maps.google.com/?q=Disneyland+Resort+Anaheim" target="_blank">View on Google Maps</a>
+            <p>Fun fact: Disneyland has LA in the name while Disney World has ORL! The more you know!</p>
+            <a class="card-link" href="https://maps.google.com/?q=Disneyland+Resort+Anaheim" target="_blank">View on Google Maps</a>
           </div>
-          <div class="hotel-card">
-            <div class="hotel-type">Los Angeles · ~2–2.5 hr drive</div>
+          <div class="card">
+            <div class="card-label">Los Angeles · ~2–2.5 hr drive</div>
             <h4>Universal Studios Hollywood</h4>
-            <p>A movie-themed park with rides, shows, and the famous Studio Tour through real working backlots. No Islands of Adventure, though.</p>
-            <a class="hotel-link" href="https://maps.google.com/?q=Universal+Studios+Hollywood" target="_blank">View on Google Maps</a>
+            <p>The theme park you know and love with rollercoasters, shows, and the famous Studio Tour through real working backlots. No Islands of Adventure, though.</p>
+            <a class="card-link" href="https://maps.google.com/?q=Universal+Studios+Hollywood" target="_blank">View on Google Maps</a>
           </div>
-          <div class="hotel-card">
-            <div class="hotel-type">San Diego · ~2.5 hr drive</div>
+          <div class="card">
+            <div class="card-label">Wine country · ~1.5 hr drive</div>
+            <h4>Temecula</h4>
+            <p>Southern California's wine country with dozens of wineries with beautiful views and generous pours.</p>
+            <a class="card-link" href="https://maps.google.com/?q=Temecula+Valley+Wine+Country" target="_blank">View on Google Maps</a>
+          </div>
+          <div class="card">
+            <div class="card-label">San Diego · ~2.5 hr drive</div>
             <h4>San Diego Zoo</h4>
             <p>One of the world's best-known zoos, set in Balboa Park, with plenty of museums and gardens nearby to round out the day.</p>
-            <a class="hotel-link" href="https://maps.google.com/?q=San+Diego+Zoo" target="_blank">View on Google Maps</a>
+            <a class="card-link" href="https://maps.google.com/?q=San+Diego+Zoo" target="_blank">View on Google Maps</a>
+          </div>
+          <div class="card">
+            <div class="card-label">Mountain town · ~1–1.5 hr drive</div>
+            <h4>Idyllwild</h4>
+            <p>A small village on on the San Jacinto Mountains above Palm Springs. Hiking, cozy cabins, and a quirky main street. The drive up the Palms to Pines Highway is half the fun.</p>
+            <a class="card-link" href="https://maps.google.com/?q=Idyllwild+CA" target="_blank">View on Google Maps</a>
           </div>
         </div>
       </div>
@@ -523,6 +658,5 @@
 </div><!-- /#site -->
 
 <script src="script.js"></script>
-<script src="onepage.js"></script>
 </body>
 </html>
