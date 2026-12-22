@@ -4,9 +4,11 @@
  * Lives in the wedding Google Sheet (Extensions → Apps Script) and is deployed
  * as a Web app. See README.md in this folder.
  *
- *  - Guest list: read from the "Guests" tab (columns: Party, Name).
+ *  - Guest list: read from the "Guests" tab (columns: Party, Name, and an
+ *    optional Kid column).
  *    Guests with the same Party value RSVP together. A row named "Plus one"
- *    (or +1) gives that party a plus one.
+ *    (or +1) gives that party a plus one. Kids (anything in the Kid column)
+ *    can't be searched for, but stay in their party so a parent RSVPs for them.
  *  - RSVPs: written to the "RSVPs" tab, one row per guest.
  *
  * The guest list is never sent to the website in full. A lookup only returns
@@ -15,17 +17,17 @@
 
 var GUESTS_SHEET = 'Guests';
 var RSVP_SHEET = 'RSVPs';
-var GUEST_HEADERS = ['Party', 'Name'];
+var GUEST_HEADERS = ['Party', 'Name', 'Kid'];
 var RSVP_HEADERS = [
   'Submitted', 'Submission ID', 'Party', 'Responded by',
-  'Guest', 'Type', 'Attending', 'Dietary / notes', 'Note for the couple'
+  'Guest', 'Type', 'Attending', 'Note for the couple'
 ];
 var PLUS_ONE = '+1';
 var MAX_LEN = 1000;
 
 // ── Requests ────────────────────────────────────────────────────────────────
 
-// GET ?action=lookup&name=Smith → { ok, matches: [{ guest, party: [names…] }] }
+// GET ?action=lookup&name=Smith → { ok, matches: [{ guest, party: [names…], kids: true/false }] }
 // GET (no params)               → health check
 function doGet(e) {
   try {
@@ -47,7 +49,8 @@ function doPost(e) {
     if (!data || !Array.isArray(data.guests) || data.guests.length === 0) {
       throw new Error('Invalid RSVP: guests missing');
     }
-    checkAgainstGuestList_(data);
+    var list = getGuestList_();
+    checkAgainstGuestList_(data, list);
 
     var sheet = getSheet_(RSVP_SHEET, RSVP_HEADERS);
     var now = new Date();
@@ -55,8 +58,8 @@ function doPost(e) {
     var rows = data.guests.map(function (g) {
       return [
         now, id, clean_(data.party), clean_(data.respondedBy),
-        clean_(g.name), g.plusOne ? 'Plus one' : 'Invited', g.attending ? 'Yes' : 'No',
-        clean_(g.notes), clean_(data.note)
+        clean_(g.name), g.plusOne ? 'Plus one' : list.isKid[norm_(g.name)] ? 'Kid' : 'Invited', g.attending ? 'Yes' : 'No',
+        clean_(data.note)
       ];
     });
     sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, RSVP_HEADERS.length).setValues(rows);
@@ -70,23 +73,36 @@ function doPost(e) {
 
 // ── Guest list ──────────────────────────────────────────────────────────────
 
-// Returns an array of parties, each an array of names (plus ones as "+1").
-function getParties_() {
+// Reads the Guests tab. parties: an array of parties, each an array of names
+// (plus ones as "+1"). isKid: kids' names (lowercased) → true.
+function getGuestList_() {
   var sheet = getSheet_(GUESTS_SHEET, GUEST_HEADERS);
   var range = sheet.getDataRange();
-  var values = range.getValues().slice(1);
+  var all = range.getValues();
+  var values = all.slice(1);
   var formulas = range.getFormulas().slice(1);
-  var order = [], byKey = {};
+  // The Kid column is found by its header ("Kid", "Kid?", "Kids"…), so it can sit anywhere
+  // after Name (or be missing)
+  var kidCol = all[0].map(function (h) { return /^kids?$/.test(norm_(h).replace(/[^a-z]/g, '')); }).indexOf(true);
+  var order = [], byKey = {}, isKid = {};
   values.forEach(function (row, i) {
     var party = String(row[0]).trim();
     var name = String(row[1]).trim().replace(/\s+/g, ' ');
     if (isPlusOneCell_(name, formulas[i][1])) name = PLUS_ONE;
     if (!name) return;
+    if (kidCol > 1 && !isPlusOne_(name) && isKidCell_(row[kidCol])) isKid[norm_(name)] = true;
     var key = party || ('__row' + i); // no party → their own party of one
     if (!byKey[key]) { byKey[key] = []; order.push(key); }
     byKey[key].push(name);
   });
-  return order.map(function (k) { return byKey[k]; });
+  return { parties: order.map(function (k) { return byKey[k]; }), isKid: isKid };
+}
+
+// The Kid column counts as "yes" for a ticked checkbox or any text except no/false/0
+function isKidCell_(v) {
+  if (v === true) return true;
+  var s = String(v == null ? '' : v).trim().toLowerCase();
+  return s !== '' && ['no', 'n', 'false', '0'].indexOf(s) === -1;
 }
 
 function isPlusOne_(name) { return name === PLUS_ONE; }
@@ -102,12 +118,13 @@ function norm_(s) { return String(s).toLowerCase().trim(); }
 function findByName_(input) {
   var q = norm_(input);
   if (!q || isPlusOne_(q)) return [];
-  var matches = [];
-  getParties_().forEach(function (party) {
+  var list = getGuestList_(), matches = [];
+  list.parties.forEach(function (party) {
+    var kids = party.some(function (g) { return list.isKid[norm_(g)]; });
     party.forEach(function (guest) {
-      if (isPlusOne_(guest)) return;
+      if (isPlusOne_(guest) || list.isKid[norm_(guest)]) return;   // kids don't RSVP; a parent does
       if (nameMatches_(guest, q)) {
-        matches.push({ guest: guest, party: party });
+        matches.push({ guest: guest, party: party, kids: kids });
       }
     });
   });
@@ -126,9 +143,10 @@ function nameMatches_(guest, q) {
 }
 
 // Rejects RSVPs that don't line up with a real party on the guest list.
-function checkAgainstGuestList_(data) {
+function checkAgainstGuestList_(data, list) {
   var responder = norm_(data.respondedBy);
-  var party = getParties_().filter(function (p) {
+  if (list.isKid[responder]) throw new Error('Kids are RSVPed for by a parent');
+  var party = list.parties.filter(function (p) {
     return p.some(function (g) { return norm_(g) === responder; });
   })[0];
   if (!party) throw new Error('Not on the guest list');

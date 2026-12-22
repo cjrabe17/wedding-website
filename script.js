@@ -2,22 +2,11 @@
 // Google Apps Script Web app attached to the wedding Google Sheet.
 // The guest list lives in the sheet's "Guests" tab, not here.
 // See apps-script/README.md.
-var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzHms6_gv0LdcSwAqJw6LzvnXJR-7WcjsgE12CEFMcmQmKbuXKSrSNEvrlp2Km7TKX1/exec";
+var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbytdmqQ8TA4dmMRmvakKeOoHSmjDX7njm81HbsVLQXP73ufcA7RbHPWrv7PVpVM6dJn/exec";
 
 var PLUS_ONE = "+1";
 function isPlusOne(g) { return g === PLUS_ONE; }
 
-// Families with kids. When a party includes someone with one of these last
-// names, the RSVP step explains that dancing is adults-only and that their
-// plus one can take the kids. Give each family a "Plus one" row in the sheet.
-var KIDS_FAMILIES = ["Myers", "Yencha", "Schulz"];
-function isKidsFamily(party) {
-  return party.some(function(g) {
-    if (isPlusOne(g)) return false;
-    var last = g.trim().split(/\s+/).pop().toLowerCase();
-    return KIDS_FAMILIES.some(function(f) { return f.toLowerCase() === last; });
-  });
-}
 
 // ── Screen reader announcements ─────────────────────────────────────────────
 // Messages that appear after an action (wrong password, RSVP results) are also read
@@ -159,7 +148,7 @@ function showMatches(matches) {
     notFound.style.display = "block";
     announce(NOT_FOUND_TEXT);
   } else if (matches.length === 1) {
-    buildPartyStep(matches[0].party, matches[0].guest);
+    buildPartyStep(matches[0]);
   } else {
     // Multiple people share that first name — ask which one
     var wrap = document.getElementById("match-list-wrap");
@@ -172,7 +161,7 @@ function showMatches(matches) {
       btn.onclick = (function(match) {
         return function() {
           wrap.style.display = "none";
-          buildPartyStep(match.party, match.guest);
+          buildPartyStep(match);
         };
       })(m);
       list.appendChild(btn);
@@ -193,11 +182,14 @@ function rsvpBack() {
 }
 
 // ── RSVP: Step 2 — who's coming ──────────────────────────────────────────────
-function buildPartyStep(party, matchedGuest) {
+// match: one result from the lookup, { guest, party: [names…], kids }. kids is true when
+// the party has someone marked in the sheet's Kid column: the step then explains that
+// dancing is adults-only and that their plus one can take the kids.
+function buildPartyStep(match) {
+  var party = match.party, matchedGuest = match.guest, kids = !!match.kids;
   var first = matchedGuest.split(" ")[0];
   var named = party.filter(function(g) { return !isPlusOne(g); });
   var plusCount = party.length - named.length;
-  var kids = isKidsFamily(party);
   document.getElementById("party-greeting").textContent = "Hi, " + first + "!";
   document.getElementById("party-sub").textContent = (named.length === 1
     ? "Please confirm whether you'll be able to join us."
@@ -304,11 +296,10 @@ function submitRsvp() {
       return {
         name: yes ? document.getElementById("plus-name-" + i).value.trim() : "(no guest)",
         plusOne: true,
-        attending: yes && someoneAttending,
-        notes: "" // the sheet still has a "Dietary / notes" column; dietary needs now go in the note for the couple
+        attending: yes && someoneAttending
       };
     }
-    return { name: g, plusOne: false, attending: yes, notes: "" };
+    return { name: g, plusOne: false, attending: yes };
   });
   var payload = {
     party: party.filter(function(g) { return !isPlusOne(g); }).join(", "),
