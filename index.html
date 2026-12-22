@@ -20,17 +20,17 @@
 <body>
 
 <!-- ── Password gate ───────────────────────────────────────────────────────── -->
-<div id="gate">
+<main id="gate">
   <img class="gate-photo" src="images/photos/gate.jpg" alt="Elliot and Cassie walking hand in hand on the beach at sunset" />
   <h1>Elliot & Cassie</h1>
   <div class="sub">An intimate wedding celebration</div>
   <div class="gate-card">
     <p>This site is password protected. Please enter the password shared with you to continue.</p>
-    <input class="gate-input" type="password" id="pw-input" placeholder="Enter password" />
+    <input class="gate-input" type="password" id="pw-input" placeholder="Enter password" aria-label="Password" />
     <button class="gate-btn" onclick="checkPw()">Enter</button>
     <div class="gate-error" id="pw-err">Incorrect password — please try again.</div>
   </div>
-</div>
+</main>
 
 <!-- ── Site ────────────────────────────────────────────────────────────────── -->
 <div class="sky" aria-hidden="true"></div>
@@ -49,6 +49,8 @@
     </ol>
   </nav>
 
+  <main>
+
   <!-- Top of the page: the two of us in Joshua Tree -->
   <section class="band band--hero" id="page-home" data-time="12">
     <img src="images/photos/joshua-tree-1200.jpg" srcset="images/photos/joshua-tree-1200.jpg 1200w, images/photos/joshua-tree-2400.jpg 2400w" sizes="100vw" alt="Elliot and Cassie in Joshua Tree, Cassie's hand on Elliot's cheek, with the sun high over a rock spire" fetchpriority="high" />
@@ -56,7 +58,7 @@
     <div class="hero-copy">
       <div class="hero-mono">We're getting married!</div>
       <h1><span class="hero-name">Elliot</span> <span class="hero-amp">&amp;</span> <span class="hero-name">Cassie</span></h1>
-      <div class="hero-date">Sunday, March 7, 2027 at 5PM</div>
+      <div class="hero-date">Sunday, March 7, 2027 at 5 PM</div>
       <div class="countdown" id="countdown"></div>
     </div>
     <a class="scroll-cue" href="#welcome">Scroll</a>
@@ -144,7 +146,7 @@
       <!-- Step 1: lookup -->
       <div class="rsvp-box" id="step-lookup">
         <div class="form-group">
-          <label>Your first or last name</label>
+          <label for="lookup-name">Your first or last name</label>
           <input type="text" id="lookup-name" placeholder="e.g. Jane or Smith" oninput="onLookupInput()" />
         </div>
         <button class="search-btn" id="lookup-btn" onclick="lookupGuest()">Find my invitation</button>
@@ -201,36 +203,36 @@
       <h1 class="page-title">Nearby hotels &amp; stays</h1>
       <div class="page-rule"></div>
       <p class="page-body">
-        Palm Springs is famous for its boutique hotels, but even the biggest chains have mid-centry modern charm around here. We recommend booking early — March is peak season!
+        Palm Springs is famous for its boutique hotels, but even the biggest chains have mid-century modern charm around here. We recommend booking early — March is peak season!
       </p>
       <div class="card-grid">
         <div class="card">
           <div class="card-label">Motel · ~1 mi</div>
-          <h4>Trixie Motel</h4>
+          <h2>Trixie Motel</h2>
           <p>Drag queen Trixie Mattel's very pink, very themed motel just off Palm Canyon Drive.</p>
           <a class="card-link" href="https://maps.google.com/?q=Trixie+Motel+210+W+Stevens+Rd+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
-          <div class="card-label">Hotel · ~0.8 mi</div>
-          <h4>Kimpton Rowan Palm Springs</h4>
+          <div class="card-label">Big Boutique · ~0.8 mi</div>
+          <h2>Kimpton Rowan Palm Springs</h2>
           <p>Downtown on Tahquitz Canyon Way with a rooftop pool, bars and the best dinner-time mountain views.</p>
           <a class="card-link" href="https://maps.google.com/?q=Kimpton+Rowan+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Hotel · ~0.5 mi</div>
-          <h4>Hyatt Palm Springs</h4>
+          <h2>Hyatt Palm Springs</h2>
           <p>Right on Palm Canyon Drive — unbeatable location for walking to shops and restaurants.</p>
           <a class="card-link" href="https://maps.google.com/?q=Hyatt+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Hotel · ~1 mi</div>
-          <h4>Best Western Plus Las Brisas Hotel</h4>
+          <h2>Best Western Plus Las Brisas Hotel</h2>
           <p>A relaxed, budget-friendly stay a short walk from downtown with a pool and mountain views.</p>
           <a class="card-link" href="https://maps.google.com/?q=Best+Western+Plus+Las+Brisas+Hotel+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
       </div>
       <div class="notice">
-        <strong>March is peak season in Palm Springs</strong> and we discovered a two-week tennis tournament will be happening in nearby Indian Wells surrounding our wedding weekend, so we strongly recommend booking your stay ASAP!
+        <strong>March is peak season in Palm Springs</strong>, and we learned a two-week tennis tournament will be happening in nearby Indian Wells overlapping our wedding weekend, so we strongly recommend booking your stay ASAP!
       </div>
 
       <div class="page-section">
@@ -238,7 +240,7 @@
       <h2 class="page-title page-title--sub">Airports</h2>
       <div class="page-rule"></div>
       <p class="page-body">
-        We recognize this is a destination wedding for nearly all of our guests, and we are so grateful you're considering travelling to us! Palm Springs has its own airport just minutes from downtown, though that can come at a price. Other larger airports are within driving distance if you find better fares or want to make a road trip of it.
+        We recognize this is a destination wedding for nearly all of our guests, and we are so grateful you're considering traveling to us! Palm Springs has its own airport just minutes from downtown, though that can come at a price. Other larger airports are within driving distance if you find better fares or want to make a road trip of it.
       </p>
       <!-- Airports as a map: each pin sits at the airport's real location. The selected airport's details show as a popover on wide screens and as a card under the map on phones (script.js). -->
       <div class="airmap" id="airmap">
@@ -290,120 +292,120 @@
         Here are a few of our favorite ways to spend time in and around Palm Springs.
       </p>
       
-      <h3 class="card-group-title">Eat &amp; drink</h3>
+      <h2 class="card-group-title">Eat &amp; drink</h2>
       <div class="card-grid">
         <div class="card">
           <div class="card-label">Mexican · Downtown</div>
-          <h4>Tac/Quila</h4>
-          <p>Michelin-recognized tacos and more with a long tequila and mezcal list. You simply must get the Beer Tempura Avocado Bites.</p>
+          <h3>Tac/Quila</h3>
+          <p>Michelin-recognized tacos and more with a long tequila and mezcal list. Don't skip out on the Beer Tempura Avocado Bites.</p>
           <a class="card-link" href="https://maps.google.com/?q=Tac%2FQuila+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Sushi &amp; whiskey · Uptown</div>
-          <h4>Sandfish</h4>
-          <p>Modern sushi paired with one of the area's best whiskey collections with a cool patio made out of shipping containers. Just up the street from our venue.</p>
+          <h3>Sandfish</h3>
+          <p>Modern sushi paired with one of the area's best whiskey collections and a cool patio made out of shipping containers. Just up the street from our venue.</p>
           <a class="card-link" href="https://maps.google.com/?q=Sandfish+Sushi+%26+Whiskey+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Mexican · Downtown</div>
-          <h4>Maleza</h4>
+          <h3>Maleza</h3>
           <p>The Drift hotel's award-winning restaurant that has perfected how an indoor-outdoor vibe should feel. You could gorge yourself purely on their masa/queso biscuits.</p>
           <a class="card-link" href="https://maps.google.com/?q=Maleza+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Steakhouse · Downtown</div>
-          <h4>Melvyn's</h4>
+          <h3>Melvyn's</h3>
           <p>Sinatra was apparently a regular at this Old Hollywood estate. You'll easily get the meat sweats if you order the Chateaubriand for two like we did (and it was worth it).</p>
           <a class="card-link" href="https://maps.google.com/?q=Melvyn%27s+Ingleside+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <!-- <div class="card">
           <div class="card-label">Japanese · Indian Wells · ~35 min</div>
-          <h4>Nobu</h4>
+          <h3>Nobu</h3>
           <p>Inside the Indian Wells Tennis Garden. They have a to-die-for lemon desert that looks like a tennis ball.</p>
           <a class="card-link" href="https://maps.google.com/?q=Nobu+Indian+Wells" target="_blank">View on Google Maps</a>
         </div> -->
         <div class="card">
-          <div class="card-label">Mexican · North Palm Springs · ~15 min</div>
-          <h4>Jalisco Restaurant</h4>
+          <div class="card-label">Mexican · N. Palm Springs · ~15 min</div>
+          <h3>Jalisco Restaurant</h3>
           <p>Yes, this restaurant is attached to a mom-and-pop tire shop, but this unassuming local food spot has some of the best authentic Mexican we get regularly. Quick service with that good grease.</p>
           <a class="card-link" href="https://maps.google.com/?q=Jalisco+Restaurant+17725+N+Indian+Canyon+Dr+North+Palm+Springs+CA" target="_blank">View on Google Maps</a>
         </div>
       </div>
 
-      <h3 class="card-group-title">Get outside</h3>
+      <h2 class="card-group-title">Get outside</h2>
       <div class="card-grid">
         <div class="card">
           <div class="card-label">Up a mountain · ~10 min</div>
-          <h4>Palm Springs Aerial Tramway</h4>
+          <h3>Palm Springs Aerial Tramway</h3>
           <p>A rotating tram car climbs nearly 6,000' up Mount San Jacinto to 8,516' with breathtaking views and hiking trails at the top. It's usually ~30°F cooler up there, so bring a jacket!</p>
           <a class="card-link" href="https://maps.google.com/?q=Palm+Springs+Aerial+Tramway" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Day trip · ~1 hr</div>
-          <h4>Joshua Tree National Park</h4>
+          <h3>Joshua Tree National Park</h3>
           <p>Otherworldly rock formations, its namesake trees, and some of the best stargazing in SoCal. Fun fact: this is where our engagement pictures were taken!</p>
           <a class="card-link" href="https://maps.google.com/?q=Joshua+Tree+National+Park" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Around the corner · ~5 min</div>
-          <h4>Moorten Botanical Garden</h4>
-          <p>A small, family-run garden packed with cacti, succulents, and desert plants from around the world, including Venus Fly Traps. We looked into having our wedding here!</p>
+          <h3>Moorten Botanical Garden</h3>
+          <p>A small, family-run garden packed with cacti, succulents, and desert plants from around the world, including Venus flytraps. We looked into having our wedding here!</p>
           <a class="card-link" href="https://maps.google.com/?q=Moorten+Botanical+Garden+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Hiking · ~15 min</div>
-          <h4>Indian Canyons</h4>
-          <p>On the ancestral lands of the Agua Caliente Band of Cahuilla Indians, these hiking trails come with indesribable views, including a waterfall!</p>
+          <h3>Indian Canyons</h3>
+          <p>On the ancestral lands of the Agua Caliente Band of Cahuilla Indians, these hiking trails come with indescribable views, including a waterfall!</p>
           <a class="card-link" href="https://maps.google.com/?q=Indian+Canyons+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
       </div>
 
-      <h3 class="card-group-title">Shop &amp; play</h3>
+      <h2 class="card-group-title">Shop &amp; play</h2>
       <div class="card-grid">
         <div class="card">
           <div class="card-label">Casino · Downtown</div>
-          <h4>Agua Caliente Casino Palm Springs</h4>
+          <h3>Agua Caliente Casino Palm Springs</h3>
           <p>Slots, table games, and spots to eat and drink right in downtown Palm Springs. Fun for a night out before or after the wedding.</p>
           <a class="card-link" href="https://maps.google.com/?q=Agua+Caliente+Casino+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
-          <div class="card-label">Palm Desert · ~30 min</div>
-          <h4>El Paseo</h4>
-          <p>Called the Rodeo Drive of the Desert, this palm-lined boulevard of boutiques, galleries, and restaurants is perfect for an afternoon of shopping and a long lunch.</p>
-          <a class="card-link" href="https://maps.google.com/?q=El+Paseo+Palm+Desert" target="_blank">View on Google Maps</a>
-        </div>
-        <div class="card">
           <div class="card-label">Downtown &amp; Uptown</div>
-          <h4>Palm Canyon Drive</h4>
+          <h3>Palm Canyon Drive</h3>
           <p>The main drag through downtown and the Uptown Design District with vintage and mid-century modern shops, boutiques, and galleries. Also the regular location for the desert's pride parade. Our venue is right in the middle of it!</p>
           <a class="card-link" href="https://maps.google.com/?q=Uptown+Design+District+Palm+Springs" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
+          <div class="card-label">Palm Desert · ~30 min</div>
+          <h3>El Paseo</h3>
+          <p>Called the Rodeo Drive of the Desert, this palm-lined boulevard of boutiques, galleries, and restaurants is perfect for an afternoon of shopping and a long lunch.</p>
+          <a class="card-link" href="https://maps.google.com/?q=El+Paseo+Palm+Desert" target="_blank">View on Google Maps</a>
+        </div>
+        <div class="card">
           <div class="card-label">Cabazon · ~25 min</div>
-          <h4>Desert Hills Premium Outlets</h4>
+          <h3>Desert Hills Premium Outlets</h3>
           <p>Designer outlet stores just off the 10, which is an easy stop if you're driving in from or out of LA.</p>
           <a class="card-link" href="https://maps.google.com/?q=Desert+Hills+Premium+Outlets+Cabazon" target="_blank">View on Google Maps</a>
         </div>
       </div>
 
-      <h3 class="card-group-title">See &amp; learn</h3>
+      <h2 class="card-group-title">See &amp; learn</h2>
       <div class="card-grid">
         <div class="card">
           <div class="card-label">Art &amp; design · Downtown</div>
-          <h4>Palm Springs Art Museum</h4>
+          <h3>Palm Springs Art Museum</h3>
           <p>Contemporary art, architecture, and design exhibits right downtown.</p>
           <a class="card-link" href="https://maps.google.com/?q=Palm+Springs+Art+Museum" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Aviation · ~10 min</div>
-          <h4>Palm Springs Air Museum</h4>
-          <p>A hangar full of World War II–era and later aircraft--some still flying--right next to the airport.</p>
+          <h3>Palm Springs Air Museum</h3>
+          <p>A hangar full of World War II–era and later aircraft—some still flying—right next to the airport.</p>
           <a class="card-link" href="https://maps.google.com/?q=Palm+Springs+Air+Museum" target="_blank">View on Google Maps</a>
         </div>
         <div class="card">
           <div class="card-label">Animals · ~30 min</div>
-          <h4>The Living Desert Zoo and Gardens</h4>
-          <p>We haven't had a chance to visit this zoo and botanical garden just yet, but we can't wait until we get the chance.</p>
+          <h3>The Living Desert Zoo and Gardens</h3>
+          <p>We haven't had a chance to visit this zoo and botanical garden just yet, but we can't wait to go.</p>
           <a class="card-link" href="https://maps.google.com/?q=The+Living+Desert+Zoo+and+Gardens" target="_blank">View on Google Maps</a>
         </div>
       </div>
@@ -418,38 +420,38 @@
         <div class="card-grid">
           <div class="card">
             <div class="card-label">Beaches · ~2 hr drive</div>
-            <h4>The Pacific Ocean</h4>
-            <p>Like the Atlantic Ocean, but the sun sets over it instead of rises. Laguna Beach, Huntington Beach, and Santa Monica are all an easy day trip.</p>
+            <h3>The Pacific Ocean</h3>
+            <p>Like the Atlantic Ocean, but the sun sets over it instead of rising. Laguna Beach, Huntington Beach, and Santa Monica are all an easy day trip.</p>
             <a class="card-link" href="https://maps.google.com/?q=Laguna+Beach+CA" target="_blank">View on Google Maps</a>
           </div>
           <div class="card">
             <div class="card-label">Anaheim · ~1.5–2 hr drive</div>
-            <h4>Disneyland</h4>
+            <h3>Disneyland</h3>
             <p>Fun fact: Disneyland has LA in the name while Disney World has ORL! The more you know!</p>
             <a class="card-link" href="https://maps.google.com/?q=Disneyland+Resort+Anaheim" target="_blank">View on Google Maps</a>
           </div>
           <div class="card">
             <div class="card-label">Los Angeles · ~2–2.5 hr drive</div>
-            <h4>Universal Studios Hollywood</h4>
+            <h3>Universal Studios Hollywood</h3>
             <p>The theme park you know and love with rollercoasters, shows, and the famous Studio Tour through real working backlots. No Islands of Adventure, though.</p>
             <a class="card-link" href="https://maps.google.com/?q=Universal+Studios+Hollywood" target="_blank">View on Google Maps</a>
           </div>
           <div class="card">
             <div class="card-label">Wine country · ~1.5 hr drive</div>
-            <h4>Temecula</h4>
-            <p>SoCal's wine country with dozens of wineries with beautiful views and generous pours.</p>
+            <h3>Temecula</h3>
+            <p>SoCal's wine country, with dozens of wineries, beautiful views, and generous pours.</p>
             <a class="card-link" href="https://maps.google.com/?q=Temecula+Valley+Wine+Country" target="_blank">View on Google Maps</a>
           </div>
           <div class="card">
             <div class="card-label">San Diego · ~2.5 hr drive</div>
-            <h4>San Diego Zoo</h4>
+            <h3>San Diego Zoo</h3>
             <p>One of the world's best-known zoos, set in Balboa Park, with plenty of museums and gardens nearby to round out the day.</p>
             <a class="card-link" href="https://maps.google.com/?q=San+Diego+Zoo" target="_blank">View on Google Maps</a>
           </div>
           <div class="card">
             <div class="card-label">Mountain town · ~1–1.5 hr drive</div>
-            <h4>Idyllwild</h4>
-            <p>A small village on on the San Jacinto Mountains above Palm Springs. Hiking, cozy cabins, and a quirky main street. The drive up the Palms to Pines Highway is half the fun.</p>
+            <h3>Idyllwild</h3>
+            <p>A small village in the San Jacinto Mountains above Palm Springs. Hiking, cozy cabins, and a quirky main street. The drive up the Palms to Pines Highway is half the fun.</p>
             <a class="card-link" href="https://maps.google.com/?q=Idyllwild+CA" target="_blank">View on Google Maps</a>
           </div>
         </div>
@@ -460,7 +462,7 @@
   <section class="band" id="sec-ceremony" data-time="17">
     <img src="images/photos/venue-1200.jpg" srcset="images/photos/venue-1200.jpg 1200w, images/photos/venue-2400.jpg 2400w" sizes="100vw" alt="The Flannery Exchange rooftop with palm trees and the San Jacinto mountains" loading="lazy" decoding="async" style="object-position:50% 70%" />
     <div class="band-warm"></div><div class="band-shade"></div>
-    <div class="band-caption reveal"><div class="band-kicker">Sunday · 5 PM</div><div class="band-title">The ceremony</div></div>
+    <div class="band-caption reveal"><div class="band-kicker">Sunday · 5 PM</div><div class="band-title">The Ceremony</div></div>
   </section>
 
   <section class="panel" id="page-ceremony" data-time="17.2">
@@ -472,15 +474,15 @@
       <p class="page-body">We recommend arriving 15–20 minutes early.</p>
       <div class="info-cards">
         <div class="info-card">
-          <h4>Date</h4>
+          <h2>Date</h2>
           <p>Sunday<br>March 7, 2027</p>
         </div>
         <div class="info-card">
-          <h4>Ceremony time</h4>
+          <h2>Ceremony time</h2>
           <p>Begins at <strong>5 PM</strong><br>Doors open at 4:30 PM</p>
         </div>
         <div class="info-card">
-          <h4>Venue</h4>
+          <h2>Venue</h2>
           <p>
             <strong>Flannery Exchange</strong><br>
             Rooftop Deck<br>
@@ -489,7 +491,7 @@
           </p>
         </div>
         <div class="info-card">
-          <h4>Dress code</h4>
+          <h2>Dress code</h2>
           <p>Cocktail attire<br><em>Rooftop-friendly shoes recommended</em></p>
         </div>
       </div>
@@ -516,9 +518,9 @@
       </p>
 
       <div class="timeline">
-        <div class="tl-item"><div class="tl-time">5 – ~6:30 PM</div><h4>Ceremony &amp; cocktails</h4><p>Rooftop deck</p></div>
-        <div class="tl-item"><div class="tl-time">~6:30 – 7:30 PM</div><h4>Dinner</h4><p>Served buffet-style by Lulus Bistro Catering</p></div>
-        <div class="tl-item"><div class="tl-time">~7:30 PM – 10 PM</div><h4>Dancing</h4><p>Until 10 PM. Adults only</p></div>
+        <div class="tl-item"><div class="tl-time">5 – ~6:30 PM</div><h2>Ceremony &amp; cocktails</h2><p>Rooftop deck</p></div>
+        <div class="tl-item"><div class="tl-time">~6:30 – 7:30 PM</div><h2>Dinner</h2><p>Served buffet-style by Lulu California Bistro</p></div>
+        <div class="tl-item"><div class="tl-time">~7:30 PM – 10 PM</div><h2>Dancing</h2><p>Until 10 PM. Adults only.</p></div>
       </div>
 
       <!-- The menu starts folded; "See the menu" opens it -->
@@ -530,26 +532,25 @@
         </summary>
       <!-- Hors d'oeuvres -->
       <div class="menu-section">
-        <div class="menu-cat">Tray passed hors d'oeuvres</div>
+        <h2 class="menu-cat">Tray passed hors d'oeuvres</h2>
         <div class="menu-grid">
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-v">V</span></div>
-            <h4>Bruschetta</h4>
+            <h3>Bruschetta</h3>
             <p>Toasted crostini with vine-ripened tomatoes, roasted garlic, fresh basil, and extra virgin olive oil</p>
           </div>
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-v">V</span></div>
-            <h4>Lasagna cupcakes</h4>
+            <h3>Lasagna cupcakes</h3>
             <p>Miniature baked lasagnas layered with pasta, marinara, ricotta, and mozzarella</p>
           </div>
           <div class="menu-item">
-            <div class="diet-tags"><span class="tag tag-v">V</span></div>
-            <h4>Assorted mini pizzas</h4>
-            <p>Classic pepperoni, fresh margherita, and traditional cheese — baked extra crispy</p>
+            <h3>Assorted mini pizzas</h3>
+            <p>Classic pepperoni, fresh margherita <span class="tag tag-v">V</span>, and traditional cheese <span class="tag tag-v">V</span> — baked extra crispy</p>
           </div>
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-gf">GF</span></div>
-            <h4>Zesty mini meatballs</h4>
+            <h3>Zesty mini meatballs</h3>
             <p>Bite-sized meatballs simmered in a rich marinara sauce</p>
           </div>
         </div>
@@ -557,16 +558,16 @@
 
       <!-- Entrée -->
       <div class="menu-section">
-        <div class="menu-cat">Entrée</div>
+        <h2 class="menu-cat">Entrée</h2>
         <div class="menu-grid">
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-v">V</span></div>
-            <h4>Ricotta spinach cannelloni</h4>
+            <h3>Ricotta spinach cannelloni</h3>
             <p>Pasta rolls filled with ricotta and spinach, baked in marinara and topped with Parmesan</p>
           </div>
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-gf">GF</span></div>
-            <h4>Grilled flank steak</h4>
+            <h3>Grilled flank steak</h3>
             <p>Juicy grilled flank steak with vibrant chimichurri sauce on the side</p>
           </div>
         </div>
@@ -574,21 +575,21 @@
 
       <!-- Sides -->
       <div class="menu-section">
-        <div class="menu-cat">Sides</div>
+        <h2 class="menu-cat">Sides</h2>
         <div class="menu-grid">
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-v">V</span></div>
-            <h4>Classic Caesar salad</h4>
+            <h3>Classic Caesar salad</h3>
             <p>Romaine with creamy Caesar dressing, shaved Parmesan, golden croutons, and Parmesan crisps</p>
           </div>
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-v">V</span></div>
-            <h4>Fresh grilled roasted vegetables</h4>
+            <h3>Fresh grilled roasted vegetables</h3>
             <p>A medley of seasonal vegetables, fire-roasted and lightly seasoned</p>
           </div>
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-v">V</span></div>
-            <h4>Red skinned mashed potatoes</h4>
+            <h3>Red-skinned mashed potatoes</h3>
             <p>Creamy, rustic mashed potatoes served family-style</p>
           </div>
         </div>
@@ -596,21 +597,21 @@
 
       <!-- Dessert -->
       <div class="menu-section">
-        <div class="menu-cat">Dessert</div>
+        <h2 class="menu-cat">Dessert</h2>
         <div class="menu-grid">
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-v">V</span><span class="tag tag-gf">GF</span></div>
-            <h4>Flourless chocolate cake</h4>
+            <h3>Flourless chocolate cake</h3>
             <p>Rich, dense chocolate cake with a silky ganache finish — naturally gluten-free</p>
           </div>
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-v">V</span></div>
-            <h4>Cannoli</h4>
+            <h3>Cannoli</h3>
             <p>Classic Sicilian pastry shells filled with sweetened ricotta and chocolate chips</p>
           </div>
           <div class="menu-item">
             <div class="diet-tags"><span class="tag tag-v">V</span></div>
-            <h4>Tiramisu</h4>
+            <h3>Tiramisu</h3>
             <p>Espresso-soaked ladyfingers layered with mascarpone cream and dusted with cocoa</p>
           </div>
         </div>
@@ -622,8 +623,8 @@
       </div>
       </details>
       <p class="menu-note">
-        Menu by Lulus Bistro Catering. Served buffet-style with bread and butter.
-        Please note any additional dietary needs in your RSVP.
+        Menu by <a class="inline-link" href="https://lulupalmsprings.com/" target="_blank">Lulu California Bistro</a>. Served buffet-style with bread and butter.
+        Please note any additional dietary needs we may be unfamiliar with in your RSVP.
       </p>
     </div>
   </section>
@@ -661,6 +662,8 @@
       <p class="page-body">Your presence is truly the greatest gift. If you'd like to celebrate us with something, we're working on putting together a registry!</p>
     </div>
   </section>
+
+  </main>
 
   <footer class="site-footer" data-time="21">
     <div class="names">Elliot &amp; Cassie</div>

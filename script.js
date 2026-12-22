@@ -19,6 +19,18 @@ function isKidsFamily(party) {
   });
 }
 
+// ── Screen reader announcements ─────────────────────────────────────────────
+// Messages that appear after an action (wrong password, RSVP results) are also read
+// out by screen readers through one hidden live region.
+var srStatus = document.createElement("div");
+srStatus.className = "sr-only";
+srStatus.setAttribute("role", "status");
+document.body.appendChild(srStatus);
+function announce(msg) {
+  srStatus.textContent = "";
+  setTimeout(function() { srStatus.textContent = msg; }, 50);   // a change, even for the same message twice
+}
+
 // ── Password gate ────────────────────────────────────────────────────────────
 // Once the right password is entered, it's remembered in this browser
 // (localStorage) so refreshing or coming back later skips the gate.
@@ -48,7 +60,9 @@ function checkPw() {
 }
 
 function pwError() {
-  document.getElementById("pw-err").style.display = "block";
+  var err = document.getElementById("pw-err");
+  err.style.display = "block";
+  announce(err.textContent);
   document.getElementById("pw-input").style.borderColor = "#b94040";
 }
 
@@ -131,6 +145,7 @@ function lookupGuest() {
     console.error("Lookup failed:", err);
     notFound.textContent = LOOKUP_ERROR_TEXT;
     notFound.style.display = "block";
+    announce(LOOKUP_ERROR_TEXT);
   }).then(function() {
     btn.disabled = false;
     btn.textContent = "Find my invitation";
@@ -142,6 +157,7 @@ function showMatches(matches) {
   if (matches.length === 0) {
     notFound.textContent = NOT_FOUND_TEXT;
     notFound.style.display = "block";
+    announce(NOT_FOUND_TEXT);
   } else if (matches.length === 1) {
     buildPartyStep(matches[0].party, matches[0].guest);
   } else {
@@ -162,6 +178,7 @@ function showMatches(matches) {
       list.appendChild(btn);
     });
     wrap.style.display = "block";
+    announce(wrap.querySelector(".match-list-label").textContent);
   }
 }
 
@@ -220,6 +237,7 @@ function buildPartyStep(party, matchedGuest) {
 
   document.getElementById("step-lookup").style.display = "none";
   document.getElementById("step-party").style.display = "block";
+  announce(document.getElementById("party-greeting").textContent + " " + document.getElementById("party-sub").textContent);
   window._currentParty = party;
   window._matchedGuest = matchedGuest;
 }
@@ -244,6 +262,7 @@ function submitRsvp() {
   function fail(msg, focusEl) {
     errorEl.textContent = msg;
     errorEl.style.display = "block";
+    announce(msg);
     if (focusEl) focusEl.focus();
   }
 
@@ -330,6 +349,7 @@ function showRsvpSuccess(attending) {
     ? "Your RSVP has been received — we're so excited to celebrate with " +
       (attending.length === 1 ? attending[0].split(" ")[0] : attending.length + " of you") + " in Palm Springs!"
     : "Thank you for letting us know. Your RSVP has been received — we'll miss you and hope to celebrate together another time.";
+  announce(document.getElementById("rsvp-msg").textContent + " " + document.getElementById("rsvp-detail").textContent);
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -572,7 +592,7 @@ function showRsvpSuccess(attending) {
     b.type = "button";
     b.className = "airmap-pin";
     b.textContent = a.code;
-    b.setAttribute("aria-label", a.name + ", " + a.type);
+    b.setAttribute("aria-label", a.code + ": " + a.name + ", " + a.type); // starts with the visible code
     b.setAttribute("aria-controls", "airmap-pop");
     b.style.left = (xy[0] / W * 100) + "%";
     b.style.top = (xy[1] / H * 100) + "%";
@@ -586,7 +606,7 @@ function showRsvpSuccess(attending) {
     window.AIRPORTS.forEach(function(x) { x.pin.setAttribute("aria-pressed", x === a ? "true" : "false"); });
     pop.innerHTML =
       '<div class="card-label">' + a.type + "</div>" +
-      "<h4>" + a.name + "</h4>" +
+      "<h3>" + a.name + "</h3>" +
       "<p>" + a.body + "</p>" +
       '<a class="card-link" href="' + a.maps + '" target="_blank" rel="noopener">View on Google Maps</a>';
     place();
@@ -815,13 +835,12 @@ function showRsvpSuccess(attending) {
     group.appendChild(row);
     var btn = document.createElement("button"), chev = document.createElement("span");
     var body = document.createElement("div"), inner = document.createElement("div");
+    var words = Array.prototype.slice.call(title.childNodes);   // the heading's own text
     btn.type = "button";
     btn.className = "group-toggle";
-    while (title.firstChild) btn.appendChild(title.firstChild);
     chev.className = "group-chev";
     chev.setAttribute("aria-hidden", "true");
     btn.appendChild(chev);
-    title.appendChild(btn);
     body.className = "group-body";
     body.id = "group-body-" + i;
     inner.className = "group-body-in";
@@ -838,17 +857,18 @@ function showRsvpSuccess(attending) {
       sync();   // updates every heading's aria-expanded, and re-measures the cards now they can be seen
       keepInPlace(title);
     });
+    btn.setAttribute("aria-controls", body.id);
+    // On phones the heading's text sits in the toggle button; on desktop it's just a heading
     syncs.push(function() {
       if (phone.matches) {
-        btn.removeAttribute("tabindex");
-        btn.removeAttribute("role");
-        btn.setAttribute("aria-controls", body.id);
+        if (btn.parentNode !== title) {
+          words.forEach(function(n) { btn.insertBefore(n, chev); });
+          title.appendChild(btn);
+        }
         btn.setAttribute("aria-expanded", title.classList.contains("open"));
-      } else {            // on desktop the heading is just a heading
-        btn.setAttribute("tabindex", "-1");
-        btn.setAttribute("role", "none");
-        btn.removeAttribute("aria-controls");
-        btn.removeAttribute("aria-expanded");
+      } else if (btn.parentNode === title) {
+        words.forEach(function(n) { title.insertBefore(n, btn); });
+        title.removeChild(btn);
       }
     });
   });
