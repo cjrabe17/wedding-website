@@ -501,6 +501,8 @@ html.lb-lock{overflow:hidden}
   .card-group-title.open + .group-body{grid-template-rows:1fr}
   .group-body-in{overflow:hidden;min-height:0;padding:0 clamp(1.25rem,4vw,3rem);visibility:hidden;transition:visibility 0s .35s}
   .card-group-title.open + .group-body .group-body-in{visibility:visible;transition-delay:0s}
+  /* A category closing because another opened shuts at once (script.js) */
+  .card-group.snap .group-body,.card-group.snap .group-body-in,.card-group.snap .group-chev{transition:none}
 }
 @media (max-width:1023px) and (prefers-reduced-motion:reduce){
   .group-body,.group-body-in,.group-chev{transition:none}

@@ -796,16 +796,6 @@ function showRsvpSuccess(attending) {
     syncs.push(function() { size(); draw(); });
   });
 
-  // While a category above folds up, scroll along with it so the heading just tapped stays put
-  function keepInPlace(el) {
-    var top = el.getBoundingClientRect().top, until = performance.now() + 450;
-    (function hold() {
-      var drift = el.getBoundingClientRect().top - top;
-      if (Math.abs(drift) >= 1) window.scrollBy(0, drift);
-      if (performance.now() < until) requestAnimationFrame(hold);
-    })();
-  }
-
   // Categories: each heading and its cards go in a .card-group, and a run of them in a
   // .card-groups (two across on wide screens). On phones each one is also an accordion:
   // the heading becomes the toggle, and its cards fold under it.
@@ -842,11 +832,23 @@ function showRsvpSuccess(attending) {
     btn.addEventListener("click", function() {
       if (!phone.matches) return;
       var opening = !title.classList.contains("open");
-      // Only one category open at a time: opening one closes the others
-      if (opening) group.parentNode.querySelectorAll(".card-group-title.open").forEach(function(t) { t.classList.remove("open"); });
+      // Only one category open at a time. The one already open snaps shut (no animation),
+      // then the page scrolls once by however much the tapped heading moved, so it stays
+      // put under your finger. Scrolling along with an animation instead jitters on iPhones.
+      if (opening) {
+        var top = title.getBoundingClientRect().top;
+        group.parentNode.querySelectorAll(".card-group-title.open").forEach(function(t) {
+          t.parentNode.classList.add("snap");
+          t.classList.remove("open");
+        });
+        var moved = title.getBoundingClientRect().top - top;
+        if (moved) window.scrollBy(0, moved);
+        requestAnimationFrame(function() {
+          group.parentNode.querySelectorAll(".card-group.snap").forEach(function(g) { g.classList.remove("snap"); });
+        });
+      }
       title.classList.toggle("open", opening);
       sync();   // updates every heading's aria-expanded, and re-measures the cards now they can be seen
-      keepInPlace(title);
     });
     btn.setAttribute("aria-controls", body.id);
     // On phones the heading's text sits in the toggle button; on desktop it's just a heading
