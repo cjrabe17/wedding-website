@@ -403,7 +403,7 @@ html.lb-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){ .airmap--wide .airmap-pop{transition:none} }
 /* Phones: the card points up at the selected pin, and the map fades a little everywhere
    but around that pin */
-.airmap:not(.airmap--wide) .airmap-pop{position:relative}
+.airmap:not(.airmap--wide) .airmap-pop{position:relative;z-index:2;margin:0 1.25rem;box-shadow:0 14px 36px rgba(25,30,50,.14)}
 .airmap:not(.airmap--wide) .airmap-pop::before{content:'';position:absolute;top:-8px;left:var(--caret,50%);width:14px;height:14px;
   background:#fff;border:1px solid var(--clay-line);border-bottom:none;border-right:none;transform:translateX(-50%) rotate(45deg)}
 @property --sx{syntax:'<length>';inherits:false;initial-value:50%}

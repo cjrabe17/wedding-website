@@ -602,7 +602,8 @@ function showRsvpSuccess(attending) {
     var x = current.pin.offsetLeft, y = current.pin.offsetTop, pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 30;
     if (!wide) {
       pop.style.left = pop.style.top = "";
-      pop.style.setProperty("--caret", Math.min(Math.max(24, x), cw - 24) + "px");
+      // The card is inset from the map's sides, so measure the pin from the card's left edge
+      pop.style.setProperty("--caret", Math.min(Math.max(24, x - pop.offsetLeft), pw - 24) + "px");
       spot.style.setProperty("--sx", x + "px");
       spot.style.setProperty("--sy", y + "px");
       return;
@@ -784,6 +785,16 @@ function showRsvpSuccess(attending) {
     syncs.push(function() { size(); draw(); });
   });
 
+  // While a category above folds up, scroll along with it so the heading just tapped stays put
+  function keepInPlace(el) {
+    var top = el.getBoundingClientRect().top, until = performance.now() + 450;
+    (function hold() {
+      var drift = el.getBoundingClientRect().top - top;
+      if (Math.abs(drift) >= 1) window.scrollBy(0, drift);
+      if (performance.now() < until) requestAnimationFrame(hold);
+    })();
+  }
+
   // Categories: each heading and its cards go in a .card-group, and a run of them in a
   // .card-groups (two across on wide screens). On phones each one is also an accordion:
   // the heading becomes the toggle, and its cards fold under it.
@@ -820,8 +831,12 @@ function showRsvpSuccess(attending) {
     if (i === 0) title.classList.add("open");
     btn.addEventListener("click", function() {
       if (!phone.matches) return;
-      btn.setAttribute("aria-expanded", title.classList.toggle("open"));
-      if (title.classList.contains("open")) sync();   // re-measure the cards now they can be seen
+      var opening = !title.classList.contains("open");
+      // Only one category open at a time: opening one closes the others
+      if (opening) group.parentNode.querySelectorAll(".card-group-title.open").forEach(function(t) { t.classList.remove("open"); });
+      title.classList.toggle("open", opening);
+      sync();   // updates every heading's aria-expanded, and re-measures the cards now they can be seen
+      keepInPlace(title);
     });
     syncs.push(function() {
       if (phone.matches) {
@@ -867,7 +882,8 @@ function showRsvpSuccess(attending) {
   var closeBtn = box.querySelector(".lb-close"), prevBtn = box.querySelector(".lb-prev"), nextBtn = box.querySelector(".lb-next");
   var photos = [], idx = 0, title = "", lastFocus = null;
 
-  function full(p) { return p.getAttribute("data-full") || p.src; }
+  // Each photo comes in two sizes: name-800.jpg in the stack, name-1600.jpg full size
+  function full(p) { return p.getAttribute("src").replace(/-800\.jpg$/, "-1600.jpg"); }
   function show(i) {
     idx = (i + photos.length) % photos.length;
     img.src = full(photos[idx]);
