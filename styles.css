@@ -120,7 +120,7 @@ html.unlocked #site{display:block}
 .gate-input:focus,.form-group input:focus,.form-group textarea:focus,.plus-name-input:focus{border-color:var(--ink-mid);box-shadow:0 0 0 3px rgba(61,74,110,.25)}
 .guest-detail-area{width:100%;margin-top:.65rem;display:none}
 .plus-one-row{border-style:dashed;border-color:var(--clay-line)}
-.submit-btn{padding:13px 32px;background:var(--ink);color:#fff;border:none;border-radius:var(--r-sm);font-family:var(--ff-sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.submit-btn{display:inline-block;text-decoration:none;padding:13px 32px;background:var(--ink);color:#fff;border:none;border-radius:var(--r-sm);font-family:var(--ff-sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .2s}
 .submit-btn:hover{background:var(--ink-mid)}
 .submit-btn:disabled{opacity:.6;cursor:wait}
 .btn-back{background:none;border:none;color:var(--text-muted);font-family:var(--ff-sans);font-size:12px;letter-spacing:.08em;cursor:pointer;padding:0;margin-bottom:1.25rem;display:inline-block;transition:color .2s}
